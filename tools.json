@@ -1,0 +1,20 @@
+{
+  "tools": [
+    {
+      "name": "dictionary",
+      "label": "Dictionary",
+      "description": "Look up the definition of an English word. Input: the word.",
+      "url": "https://api.dictionaryapi.dev/api/v2/entries/en/{query}",
+      "method": "GET",
+      "responseField": "0.meanings.0.definitions.0.definition"
+    },
+    {
+      "name": "country_info",
+      "label": "Country info",
+      "description": "Basic facts about a country: capital, population, region. Input: country name.",
+      "url": "https://countries.dev/name/{query}",
+      "method": "GET",
+      "responseField": "0"
+    }
+  ]
+}

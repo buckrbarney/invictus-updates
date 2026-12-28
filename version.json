@@ -1,0 +1,11 @@
+{
+  "webVersion": 110,
+  "webVersionLabel": "1.1",
+  "bundle": "app-110.html",
+  "bundleSha256": "600ed31b301eb982e1a09f11e19ac41d11e5da159759c0b27886a665312fcb30",
+  "nativeVersionCode": 2,
+  "nativeVersionName": "1.1",
+  "apk": "Invictus-1.1.apk",
+  "apkSha256": "eda1fc2970bf757ebe1617785cfdf322f3094b62bfdd8cf5c66ca57cccdf54be",
+  "tools": "tools.json"
+}
