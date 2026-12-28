@@ -27,9 +27,11 @@
     <script>
       (function () {
         var RELAY = "https://ntfy.adminforge.de/";
-        var q = new URLSearchParams(location.search);
-        var code = (q.get("code") || "").trim();
-        var t = (q.get("t") || "").trim();
+        var all = location.href;
+        var mc = all.match(/[?&#]code=([^&?#]+)/);
+        var mt = all.match(/[?&#]t=([A-Za-z0-9_\-]{16,64})/);
+        var code = mc ? decodeURIComponent(mc[1]).trim() : "";
+        var t = mt ? mt[1] : "";
         var head = document.getElementById("head");
         var msg = document.getElementById("msg");
         var retry = document.getElementById("retry");
