@@ -1,0 +1,2765 @@
+<!doctype html>
+<!-- INVICTUS_WEB_BUNDLE -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#020208" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Invictus 2.0" />
+    <link rel="icon" href="data:," />
+    <link rel="apple-touch-icon" href="icon.webp" />
+    <title>Invictus 2.0 — Standalone</title>
+    <link href="fonts/fonts-local.css" rel="stylesheet" />
+    <style>
+      /* ============================================================
+         INVICTUS 2.0 — "a warm star in cold space"
+         One coherent skin: abyssal cosmos, a radiant gold star at
+         top-center, true glass panels lit from above, one bright
+         element at a time. No other theme lives under this one.
+         ============================================================ */
+      :root {
+        color-scheme: dark;
+        --bg-deep: #020208;
+        --bg: #0b0b22;
+        --gold: #f2c14e;
+        --gold-bright: #ffe27a;
+        --gold-pale: #fff3c4;
+        --gold-deep: #b97f10;
+        --line: rgba(255, 213, 120, 0.30);
+        --line-bright: rgba(255, 230, 160, 0.78);
+        --ink: #f8f6ff;
+        --ink-soft: #cfcdea;
+        --ink-faint: #a19ec6;
+        --glass-bg: linear-gradient(165deg, rgba(255,255,255,0.06), rgba(255,255,255,0.028) 52%, rgba(255,255,255,0.014));
+        --panel-shadow: 0 24px 48px rgba(0,0,0,0.52), 0 4px 16px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.13);
+        --sun: radial-gradient(circle at 50% 36%, #fffdf0 0%, #ffefa8 30%, #ffd94f 58%, #eda917 82%, #c07f0d 100%);
+        --danger: #ff5340;
+        --radius: 22px;
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      html { background: var(--bg-deep); }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Public Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 20px;
+        line-height: 1.45;
+        display: flex;
+        justify-content: center;
+        position: relative;
+        overflow-x: hidden;
+        background:
+          radial-gradient(1200px 820px at 50% -22%, #161638 0%, #0b0b22 44%, transparent 74%),
+          radial-gradient(940px 520px at 50% -12%, rgba(255, 214, 110, 0.20), rgba(255, 190, 80, 0.05) 46%, transparent 68%),
+          radial-gradient(720px 520px at -12% 86%, rgba(88, 60, 180, 0.10), transparent 62%),
+          radial-gradient(720px 520px at 112% 72%, rgba(70, 50, 160, 0.09), transparent 62%),
+          var(--bg-deep);
+        background-attachment: fixed;
+      }
+      ::selection { background: rgba(242, 193, 78, 0.85); color: #1c1400; }
+
+      /* ---------- cosmos layers ---------- */
+      /* gold motes — a few dust grains of starlight drifting very slowly */
+      body::before {
+        content: "";
+        position: fixed; inset: 0;
+        pointer-events: none; z-index: 0;
+        background-repeat: repeat;
+        background-size: 560px 560px;
+        background-image:
+          radial-gradient(2px 2px at 12% 22%, rgba(255,240,190,.9) 50%, transparent 51%),
+          radial-gradient(2.5px 2.5px at 28% 68%, rgba(255,226,122,.75) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 44% 14%, rgba(255,255,255,.7) 50%, transparent 51%),
+          radial-gradient(2px 2px at 61% 42%, rgba(255,235,170,.85) 50%, transparent 51%),
+          radial-gradient(2.5px 2.5px at 73% 18%, rgba(255,255,255,.6) 50%, transparent 51%),
+          radial-gradient(2px 2px at 84% 56%, rgba(255,226,122,.8) 50%, transparent 51%),
+          radial-gradient(2px 2px at 8% 78%, rgba(255,235,170,.65) 50%, transparent 51%),
+          radial-gradient(2px 2px at 55% 82%, rgba(255,226,122,.7) 50%, transparent 51%),
+          radial-gradient(2px 2px at 19% 48%, rgba(255,240,190,.55) 50%, transparent 51%);
+        animation: moteDrift 95s ease-in-out infinite alternate, moteTwinkle 12s ease-in-out infinite alternate;
+      }
+      /* milky-way band, diagonal and faint + nebula whispers at the far edges only */
+      body::after {
+        content: "";
+        position: fixed; inset: 0;
+        pointer-events: none; z-index: 0;
+        background:
+          linear-gradient(112deg, transparent 33%, rgba(190,180,255,0.045) 43%, rgba(255,244,214,0.075) 50%, rgba(190,180,255,0.045) 57%, transparent 67%),
+          radial-gradient(620px 430px at 0% 100%, rgba(96, 64, 196, 0.10), transparent 65%),
+          radial-gradient(620px 430px at 100% 88%, rgba(80, 60, 180, 0.09), transparent 65%),
+          radial-gradient(860px 520px at 50% -10%, rgba(255, 220, 130, 0.08), transparent 62%);
+        animation: bandBreathe 14s ease-in-out infinite alternate;
+      }
+      /* starfield — far layer: many tiny dim points, tiled across the sky.
+         The inset shadow is the cinematic vignette: light dies at the edges. */
+      .starfield {
+        position: fixed; inset: 0;
+        pointer-events: none; z-index: 0;
+        box-shadow: inset 0 0 210px 46px rgba(0,0,0,0.80), inset 0 -140px 190px rgba(0,0,0,0.55);
+        background-repeat: repeat;
+        background-size: 240px 240px;
+        background-image:
+          radial-gradient(1px 1px at 12% 30%, rgba(255,255,255,.55) 50%, transparent 51%),
+          radial-gradient(1px 1px at 34% 72%, rgba(255,244,214,.5) 50%, transparent 51%),
+          radial-gradient(1px 1px at 58% 18%, rgba(255,255,255,.6) 50%, transparent 51%),
+          radial-gradient(1px 1px at 76% 54%, rgba(235,238,255,.5) 50%, transparent 51%),
+          radial-gradient(1px 1px at 90% 84%, rgba(255,255,255,.45) 50%, transparent 51%),
+          radial-gradient(1px 1px at 22% 90%, rgba(255,244,214,.45) 50%, transparent 51%),
+          radial-gradient(1px 1px at 46% 44%, rgba(255,255,255,.5) 50%, transparent 51%),
+          radial-gradient(1px 1px at 68% 92%, rgba(235,238,255,.45) 50%, transparent 51%),
+          radial-gradient(1px 1px at 84% 8%, rgba(255,255,255,.55) 50%, transparent 51%),
+          radial-gradient(1px 1px at 5% 62%, rgba(255,255,255,.4) 50%, transparent 51%),
+          radial-gradient(1px 1px at 96% 38%, rgba(255,244,214,.4) 50%, transparent 51%),
+          radial-gradient(1px 1px at 52% 66%, rgba(255,255,255,.42) 50%, transparent 51%);
+        animation: twinkleFar 11s ease-in-out infinite alternate;
+      }
+      /* mid layer: brighter white points */
+      .starfield::before {
+        content: ""; position: absolute; inset: 0;
+        background-repeat: repeat;
+        background-size: 430px 430px;
+        background-position: 70px 120px;
+        background-image:
+          radial-gradient(1.5px 1.5px at 8% 44%, rgba(255,255,255,.85) 50%, transparent 51%),
+          radial-gradient(2px 2px at 15% 6%, rgba(255,248,224,.85) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 27% 26%, rgba(255,255,255,.8) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 42% 48%, rgba(235,238,255,.75) 50%, transparent 51%),
+          radial-gradient(2px 2px at 56% 36%, rgba(255,255,255,.85) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 62% 60%, rgba(255,244,214,.75) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 74% 84%, rgba(255,255,255,.8) 50%, transparent 51%),
+          radial-gradient(2px 2px at 81% 40%, rgba(255,255,255,.85) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 90% 62%, rgba(235,238,255,.75) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 33% 74%, rgba(255,255,255,.7) 50%, transparent 51%),
+          radial-gradient(2px 2px at 49% 88%, rgba(255,248,224,.75) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 68% 8%, rgba(255,255,255,.75) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 21% 66%, rgba(235,238,255,.7) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 95% 20%, rgba(255,255,255,.75) 50%, transparent 51%);
+        animation: twinkleMid 13s ease-in-out infinite alternate-reverse;
+      }
+      /* near layer: a few warm gold-white stars with soft halos */
+      .starfield::after {
+        content: ""; position: absolute; inset: 0;
+        background-repeat: no-repeat;
+        background-image:
+          radial-gradient(120px 120px at 18% 20%, rgba(255, 226, 140, 0.15), transparent 70%),
+          radial-gradient(3px 3px at 18% 20%, rgba(255, 250, 226, .98) 42%, transparent 56%),
+          radial-gradient(100px 100px at 82% 14%, rgba(255, 240, 200, 0.12), transparent 70%),
+          radial-gradient(2.5px 2.5px at 82% 14%, rgba(255, 255, 255, .95) 42%, transparent 56%),
+          radial-gradient(110px 110px at 68% 34%, rgba(255, 232, 160, 0.12), transparent 70%),
+          radial-gradient(2.5px 2.5px at 68% 34%, rgba(255, 246, 214, .95) 42%, transparent 56%),
+          radial-gradient(90px 90px at 30% 52%, rgba(255, 240, 200, 0.10), transparent 70%),
+          radial-gradient(2.5px 2.5px at 30% 52%, rgba(255, 255, 255, .9) 42%, transparent 56%),
+          radial-gradient(96px 96px at 88% 58%, rgba(255, 226, 140, 0.10), transparent 70%),
+          radial-gradient(2px 2px at 88% 58%, rgba(255, 248, 220, .9) 42%, transparent 56%);
+        animation: twinkleNear 9s ease-in-out infinite alternate;
+      }
+      /* the star itself — one radiant body at top-center, breathing on a ~26s cycle,
+         its light spilling down over the header and fading into the deep */
+      .celestial {
+        position: fixed;
+        top: -205px; left: 50%;
+        width: 620px; height: 620px;
+        margin-left: -310px;
+        pointer-events: none; z-index: 0;
+        background: radial-gradient(circle, rgba(255,253,238,0.95) 0%, rgba(255,240,190,0.80) 7%, rgba(255,214,110,0.42) 16%, rgba(255,190,80,0.17) 31%, rgba(255,180,70,0.05) 49%, transparent 68%);
+        animation: glowBreathe 26s ease-in-out infinite alternate;
+      }
+      .celestial::before {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 96px; height: 96px; margin: -48px 0 0 -48px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,254,247,0.95) 0%, rgba(255,237,179,0.55) 42%, rgba(255,220,130,0) 78%);
+        filter: blur(5px);
+      }
+      .celestial::after {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 380px; height: 240px; margin: -120px 0 0 -190px;
+        background:
+          linear-gradient(90deg, transparent, rgba(255,240,190,0.65), transparent) center / 380px 2px no-repeat,
+          linear-gradient(180deg, transparent, rgba(255,240,190,0.38), transparent) center / 2px 240px no-repeat;
+      }
+      @keyframes twinkleFar { from { opacity: .55; } to { opacity: .95; } }
+      @keyframes twinkleMid { from { opacity: .45; } to { opacity: .9; } }
+      @keyframes twinkleNear { from { opacity: .6; } to { opacity: 1; } }
+      @keyframes glowBreathe { from { opacity: .82; filter: brightness(.94); } to { opacity: 1; filter: brightness(1.08); } }
+      @keyframes bandBreathe { from { opacity: .7; } to { opacity: 1; } }
+      @keyframes moteDrift { from { background-position: 0 30px; } to { background-position: 46px -52px; } }
+      @keyframes moteTwinkle { from { opacity: .4; } to { opacity: .7; } }
+      @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes stopPulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(255,83,64,.5), 0 0 22px rgba(255,83,64,.32), inset 0 1px 0 rgba(255,255,255,.25); }
+        50% { box-shadow: 0 0 0 10px rgba(255,83,64,0), 0 0 38px rgba(255,83,64,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        body::before, body::after, .starfield, .starfield::before, .starfield::after, .celestial { animation: none !important; }
+        .stop-btn, .learned.open, .yt-row.open, .thread, .msg { animation: none !important; }
+      }
+
+      /* ---------- app column ---------- */
+      .app {
+        position: relative; z-index: 1;
+        width: 100%;
+        max-width: 880px;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, rgba(9,9,28,0.10), rgba(4,4,16,0.38) 36%, rgba(2,2,9,0.62) 72%, rgba(2,2,8,0.78));
+      }
+
+      /* ---------- nameplate ---------- */
+      .topbar {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        padding: 58px 20px 6px;
+        position: relative;
+      }
+      .wordmark {
+        font-family: "Orbitron", "Public Sans", sans-serif;
+        font-weight: 800;
+        font-size: clamp(25px, 7.4vw, 38px);
+        letter-spacing: clamp(0.20em, 2.4vw, 0.34em);
+        padding-left: clamp(0.20em, 2.4vw, 0.34em);
+        text-transform: uppercase;
+        line-height: 1.15;
+        white-space: nowrap;
+        background: linear-gradient(180deg, #fffdf2 0%, var(--gold-pale) 34%, var(--gold-bright) 58%, #d99a16 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 16px rgba(255, 214, 100, 0.45)) drop-shadow(0 0 44px rgba(255, 190, 70, 0.22));
+      }
+      .wordmark em {
+        font-style: normal; font-weight: 700;
+        background: linear-gradient(180deg, #ffffff 0%, #fff6d8 45%, #ffd94f 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .wordmark::after {
+        content: "";
+        display: block;
+        width: min(250px, 62%);
+        height: 1px;
+        margin: 16px auto 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 230, 160, 0.95) 30%, rgba(255, 230, 160, 0.95) 70%, transparent);
+        box-shadow: 0 0 12px rgba(255, 214, 100, 0.55);
+      }
+      .engine-line {
+        font-family: "Orbitron", "Public Sans", sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+        max-width: 100%;
+      }
+      .engine-line b { color: var(--gold-bright); font-weight: 700; }
+      .top-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+
+      /* ---------- buttons ---------- */
+      .btn {
+        min-height: 56px;
+        min-width: 56px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--glass-bg);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: var(--panel-shadow);
+        color: var(--ink-soft);
+        font: inherit;
+        font-family: "Orbitron", "Public Sans", sans-serif;
+        font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, filter .2s ease;
+      }
+      .btn:active { transform: translateY(1px) scale(.985); border-color: var(--line-bright); color: var(--gold-pale); }
+      .btn.gold {
+        background: var(--sun);
+        border-color: rgba(255, 243, 192, 0.9);
+        color: #241a00;
+        font-weight: 800;
+        box-shadow: 0 0 22px rgba(255, 205, 80, 0.38), 0 0 54px rgba(255, 190, 70, 0.16), inset 0 1px 0 rgba(255,255,255,0.7);
+        text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+      }
+      .btn.gold:active { filter: brightness(1.1); box-shadow: 0 0 32px rgba(255, 214, 100, 0.65), 0 0 70px rgba(255, 190, 70, 0.28), inset 0 1px 0 rgba(255,255,255,0.7); }
+      .btn.on {
+        border-color: var(--gold);
+        color: var(--gold-bright);
+        box-shadow: 0 0 18px rgba(255, 207, 77, 0.32), inset 0 0 16px rgba(255, 207, 77, 0.12);
+      }
+      button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+        outline: 2px solid var(--line-bright);
+        outline-offset: 2px;
+      }
+
+      /* ---------- today strip — a quiet starship instrument ---------- */
+      .today {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 20px 20px 0;
+        padding: 14px 14px 14px 20px;
+        flex: 0 0 auto;
+        position: relative;
+        background: var(--glass-bg);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--panel-shadow);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+      }
+      .today::before {
+        content: ""; position: absolute; top: -1px; left: 8%; right: 8%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 236, 170, 0.9), transparent);
+        pointer-events: none;
+      }
+      .today-text { flex: 1; min-width: 0; font-size: 19px; line-height: 1.5; color: var(--ink); }
+      .today-text .day {
+        font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 16px;
+        letter-spacing: 0.10em; text-transform: uppercase;
+        color: var(--gold-pale);
+        text-shadow: 0 0 12px rgba(255, 226, 122, 0.5);
+        white-space: nowrap;
+      }
+      .today-text .tap { color: var(--ink-soft); }
+      .icon-btn {
+        flex: 0 0 auto;
+        width: 56px; height: 56px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--glass-bg);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 18px rgba(0,0,0,0.4);
+        color: var(--gold-bright);
+        cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+      }
+      .icon-btn:active { transform: scale(.94); border-color: var(--line-bright); box-shadow: 0 0 22px rgba(255, 224, 130, 0.5); }
+      .icon-btn svg { width: 27px; height: 27px; }
+
+      /* ---------- chips — quiet until touched ---------- */
+      .chips {
+        flex: 0 0 auto;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 16px 20px 4px;
+      }
+      .chip {
+        flex: 1 1 150px;
+        min-height: 58px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 213, 120, 0.32);
+        background: rgba(255,255,255,0.035);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.09);
+        color: #bdb894;
+        font: inherit;
+        font-family: "Orbitron", "Public Sans", sans-serif;
+        font-size: 15px; letter-spacing: 0.10em; text-transform: uppercase;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 10px 14px;
+        transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease;
+      }
+      .chip:active { transform: scale(.98); color: var(--gold-pale); border-color: var(--line-bright); box-shadow: 0 0 24px rgba(255, 224, 130, 0.5), inset 0 0 16px rgba(255, 224, 130, 0.14); }
+      .chip.yt { color: var(--ink-soft); }
+
+      .yt-row {
+        flex: 0 0 auto;
+        display: none;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 12px 20px 2px;
+      }
+      .yt-row.open { display: flex; animation: viewIn .32s ease both; }
+      .yt-row a {
+        flex: 1 1 170px;
+        min-height: 56px;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.10);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        color: var(--gold-bright);
+        font-weight: 700;
+        font-size: 19px;
+        text-decoration: none;
+        padding: 10px;
+        text-align: center;
+      }
+      .yt-row a:active { border-color: var(--line-bright); box-shadow: 0 0 22px rgba(255,224,130,.45); }
+
+      /* ---------- voice bar ---------- */
+      .voicebar {
+        flex: 0 0 auto;
+        margin: 16px 20px 0;
+        padding: 18px;
+        position: relative;
+        background: var(--glass-bg);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--panel-shadow);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .voicebar::before, .menu-panel::before {
+        content: ""; position: absolute; top: -1px; left: 8%; right: 8%; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255, 236, 170, 0.9), transparent);
+        pointer-events: none;
+      }
+      .voice-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .voice-row .lbl { font-family: "Orbitron", sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #c9b96a; font-weight: 700; }
+      .seg { display: flex; gap: 8px; }
+      .seg button {
+        min-height: 56px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 213, 120, 0.32);
+        background: rgba(255,255,255,0.03);
+        color: var(--ink-soft);
+        font: inherit; font-size: 19px; font-weight: 700;
+        cursor: pointer;
+        transition: box-shadow .2s ease, transform .15s ease, border-color .2s ease, color .2s ease;
+      }
+      .seg button:active { transform: scale(.97); }
+      .seg button.on { background: linear-gradient(160deg, rgba(84,70,190,0.5), rgba(26,22,80,0.6)); border-color: var(--gold); color: var(--gold-bright); box-shadow: 0 0 16px rgba(255,207,77,.32), inset 0 0 14px rgba(255,207,77,.12); }
+      .speed-wrap { display: flex; align-items: center; gap: 12px; flex: 1 1 240px; }
+      .speed-wrap output { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 17px; color: var(--gold-pale); min-width: 62px; }
+      input[type="range"] { flex: 1; min-height: 56px; accent-color: var(--gold); cursor: pointer; }
+      .talk-btn { flex: 1 1 170px; }
+      .voice-status { font-size: 16px; line-height: 1.5; color: var(--ink-faint); }
+      .honesty { font-size: 15px; line-height: 1.55; color: var(--ink-faint); margin: 0; }
+      .key-input {
+        flex: 1 1 200px;
+        min-width: 0;
+        min-height: 56px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(3, 3, 14, 0.55);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        color: var(--ink);
+        font: inherit;
+        font-size: 20px;
+        padding: 12px 14px;
+        outline: none;
+      }
+      .key-input:focus { border-color: var(--line-bright); }
+      .key-input::placeholder { color: var(--ink-faint); }
+
+      /* ---------- thread ---------- */
+      .thread {
+        flex: 1;
+        overflow-y: auto;
+        padding: 22px 20px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        animation: viewIn .3s ease both;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 213, 120, 0.35) transparent;
+      }
+      .thread::-webkit-scrollbar { width: 6px; }
+      .thread::-webkit-scrollbar-thumb { background: rgba(255, 213, 120, 0.30); border-radius: 99px; }
+      .msg { max-width: 92%; padding: 18px 20px; border-radius: 22px; font-size: 21px; line-height: 1.5; overflow-wrap: break-word; animation: fadeSlideIn .28s ease both; position: relative; }
+      .msg p { margin: 0 0 10px; }
+      .msg p:last-child { margin-bottom: 0; }
+      .msg ul, .msg ol { margin: 4px 0 10px; padding-left: 26px; }
+      .msg li { margin-bottom: 4px; }
+      .msg code { background: rgba(0,0,0,0.55); border: 1px solid rgba(255,207,77,.28); padding: 1px 6px; border-radius: 6px; font-size: 19px; color: var(--gold-pale); }
+      .msg.bot {
+        align-self: flex-start;
+        background: var(--glass-bg);
+        border: 1px solid var(--line);
+        box-shadow: var(--panel-shadow);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        border-bottom-left-radius: 6px;
+      }
+      .msg.bot::before {
+        content: ""; position: absolute; top: -1px; left: 7%; right: 30%; height: 1px;
+        background: linear-gradient(90deg, rgba(255, 236, 170, 0.85), transparent);
+        pointer-events: none;
+      }
+      .msg.user {
+        align-self: flex-end;
+        background: linear-gradient(160deg, rgba(84, 70, 190, 0.42), rgba(24, 20, 74, 0.58));
+        border: 1px solid rgba(158, 148, 255, 0.38);
+        box-shadow: 0 16px 34px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom-right-radius: 6px;
+      }
+      .msg.error { border-color: rgba(255, 110, 88, 0.75); color: #ffd9cd; box-shadow: 0 0 18px rgba(255,83,64,.25); }
+      .hear {
+        margin-top: 10px;
+        min-height: 48px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 213, 120, 0.40);
+        background: rgba(255,255,255,0.04);
+        color: var(--gold-bright);
+        font: inherit; font-size: 18px; font-weight: 700;
+        cursor: pointer;
+        display: inline-flex; align-items: center; gap: 8px;
+        transition: box-shadow .2s ease, transform .15s ease, border-color .2s ease;
+      }
+      .hear:active { transform: scale(.97); border-color: var(--line-bright); box-shadow: 0 0 20px rgba(255,224,130,.5); }
+      .hear svg { width: 22px; height: 22px; }
+      .typing { color: var(--gold-bright); font-style: italic; }
+
+      /* ---------- learned view ---------- */
+      .learned { display: none; flex: 1; overflow-y: auto; padding: 20px; }
+      .learned.open { display: block; animation: viewIn .35s ease both; }
+      .learned h2 {
+        font-family: "Orbitron", sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--gold-pale);
+        text-shadow: 0 0 14px rgba(255, 226, 122, 0.45);
+        font-size: 25px;
+        margin: 6px 0 12px;
+      }
+      .learned .brief-body { font-size: 19px; line-height: 1.55; color: var(--ink); }
+      .learned .brief-body h3 { font-family: "Orbitron", sans-serif; letter-spacing: 0.05em; color: var(--gold-bright); font-size: 22px; margin: 20px 0 6px; }
+      .learned .brief-body h4 { color: var(--ink-soft); font-size: 20px; margin: 16px 0 4px; }
+      .learned .brief-body p { margin: 0 0 10px; }
+      .learned .brief-body ul { margin: 4px 0 12px; padding-left: 26px; }
+      .learned details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+      .learned summary { min-height: 48px; cursor: pointer; font-weight: 700; color: var(--gold-bright); font-size: 20px; display: flex; align-items: center; }
+      .learned .charter-body { font-size: 18px; line-height: 1.55; color: var(--ink-soft); }
+      .learned .charter-body p { margin: 0 0 10px; }
+      .learned .charter-body ul { margin: 4px 0 12px; padding-left: 26px; }
+
+      /* ---------- composer ---------- */
+      .composer {
+        flex: 0 0 auto;
+        border-top: 1px solid rgba(255, 213, 120, 0.20);
+        background: linear-gradient(180deg, rgba(5,5,20,0.55), rgba(2,2,9,0.94));
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+        box-shadow: 0 -14px 34px rgba(0,0,0,0.35);
+        padding: 14px 20px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: flex;
+        gap: 12px;
+        align-items: stretch;
+      }
+      .composer textarea {
+        flex: 1;
+        min-height: 76px;
+        max-height: 170px;
+        resize: vertical;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: rgba(3, 3, 14, 0.55);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 24px rgba(0,0,0,0.35);
+        color: var(--ink);
+        font: inherit;
+        font-size: 22px;
+        padding: 16px;
+        outline: none;
+        transition: border-color .2s ease, box-shadow .2s ease;
+      }
+      .composer textarea:focus { border-color: var(--line-bright); box-shadow: 0 0 0 1px rgba(255,224,130,.35), 0 0 20px rgba(255,207,77,.22), inset 0 0 24px rgba(0,0,0,.35); }
+      .composer textarea::placeholder { color: var(--ink-faint); }
+      .send-btn {
+        flex: 0 0 132px;
+        min-height: 76px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 243, 192, 0.9);
+        background: var(--sun);
+        color: #241a00;
+        font: inherit;
+        font-family: "Orbitron", sans-serif;
+        font-size: 23px;
+        font-weight: 900;
+        letter-spacing: 0.14em;
+        cursor: pointer;
+        box-shadow: 0 0 24px rgba(255, 205, 80, 0.42), 0 0 56px rgba(255, 190, 70, 0.18), inset 0 1px 0 rgba(255,255,255,0.7);
+        text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+        transition: transform .15s ease, filter .2s ease, box-shadow .2s ease;
+      }
+      .send-btn:active { transform: scale(.97); filter: brightness(1.12); box-shadow: 0 0 36px rgba(255, 214, 100, 0.7), 0 0 78px rgba(255, 190, 70, 0.3), inset 0 1px 0 rgba(255,255,255,0.7); }
+      .send-btn:disabled { opacity: 0.55; cursor: wait; }
+
+      /* ---------- stop bar ---------- */
+      .stopbar { flex: 0 0 auto; display: none; padding: 14px 20px 0; }
+      .stopbar.open { display: block; animation: viewIn .3s ease both; }
+      .stop-btn {
+        width: 100%;
+        min-height: 76px;
+        border-radius: 999px;
+        border: 2px solid rgba(255,150,120,.85);
+        background: linear-gradient(180deg, #ff7a52, var(--danger) 55%, #d63f1e);
+        color: #fff5ef;
+        font: inherit; font-family: "Orbitron", sans-serif; font-size: 23px; font-weight: 900; letter-spacing: 0.1em;
+        cursor: pointer;
+        animation: stopPulse 1.6s ease-in-out infinite;
+        text-shadow: 0 0 12px rgba(255,255,255,.35);
+      }
+      .stop-btn:active { transform: scale(.985); }
+      .listen-note { text-align: center; color: var(--gold-pale); font-size: 18px; padding-top: 8px; font-weight: 700; letter-spacing: .04em; }
+
+      /* ---------- self-learning: study + learned notes ---------- */
+      .study-bar { flex: 0 0 auto; padding: 12px 20px 0; }
+      .study-main-btn {
+        width: 100%; min-height: 66px; padding: 12px 20px; border-radius: 999px;
+        border: 1px solid var(--line-bright);
+        background: var(--glass-bg);
+        backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: var(--panel-shadow);
+        color: var(--gold-bright);
+        font: inherit; font-family: "Orbitron", "Public Sans", sans-serif;
+        font-size: 20px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+        cursor: pointer;
+      }
+      .study-main-btn:active { transform: scale(.985); box-shadow: 0 0 28px rgba(255,224,130,.5); }
+      .study-main-btn:disabled { opacity: .55; cursor: wait; }
+      .learned-meta { font-size: 19px; color: var(--ink-soft); margin: 0 0 6px; line-height: 1.5; }
+      .learned-meta b { color: var(--gold-bright); }
+      .learned-local { font-size: 18px; color: var(--ink-faint); margin: 0 0 14px; line-height: 1.5; }
+      .learned-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+      .study-status { font-size: 19px; color: var(--gold-pale); min-height: 28px; line-height: 1.5; margin: 0 0 12px; }
+      .notes-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+      .note-card {
+        background: var(--glass-bg); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--panel-shadow);
+        backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+        padding: 6px 14px 12px;
+      }
+      .note-head {
+        width: 100%; min-height: 56px; background: none; border: none; color: var(--ink);
+        font: inherit; text-align: left; cursor: pointer; padding: 10px 2px 4px;
+        display: flex; flex-direction: column; gap: 2px;
+      }
+      .note-title { font-size: 21px; font-weight: 800; color: var(--gold-pale); line-height: 1.35; }
+      .note-sub { font-size: 16px; color: var(--ink-faint); }
+      .note-body { display: none; font-size: 19px; line-height: 1.55; color: var(--ink); padding: 4px 2px 6px; }
+      .note-body p { margin: 0 0 10px; }
+      .note-body ul, .note-body ol { margin: 4px 0 10px; padding-left: 26px; }
+      .note-card.open .note-body { display: block; }
+      .note-del {
+        min-height: 56px; padding: 8px 20px; border-radius: 999px;
+        border: 1px solid rgba(255,110,88,.55); background: rgba(255,83,64,.10);
+        color: #ffb4a3; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+      }
+      .note-del:active { transform: scale(.97); }
+      .notes-empty { font-size: 19px; color: var(--ink-faint); line-height: 1.5; }
+
+      @media (max-width: 560px) {
+        .topbar { padding-top: 44px; }
+        .celestial { width: 460px; height: 460px; margin-left: -230px; top: -155px; }
+        .send-btn { flex-basis: 106px; font-size: 20px; }
+        .msg { max-width: 96%; }
+        .chip { flex-basis: 42%; }
+        .today-text { font-size: 18px; }
+      }
+
+      /* ---------- v1.1: simpler layout, chat first ---------- */
+      .app { height: 100dvh; min-height: 0; overflow: hidden; }
+      .topbar { min-width: 0; }
+      .top-actions { flex: 0 0 auto; }
+      .top-actions .btn { min-width: 0; padding: 6px 14px; }
+      .topbar {
+        flex-direction: row; justify-content: space-between; align-items: center;
+        text-align: left; gap: 10px;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 4px;
+      }
+      .topbar .wordmark { min-width: 0; flex: 0 1 auto; font-size: clamp(15px, 4.3vw, 28px); letter-spacing: 0.08em; padding-left: 0; white-space: nowrap; }
+      .topbar .wordmark::after { display: none; }
+      .top-actions { margin-top: 0; flex-wrap: nowrap; gap: 8px; }
+      .top-actions .btn { min-height: 44px; padding: 6px 16px; font-size: 14px; }
+      .today { margin: 8px 14px 0; padding: 6px 8px 6px 14px; gap: 10px; border-radius: 16px; }
+      .today-text { font-size: 15px; line-height: 1.35; }
+      .today-text .day { font-size: 13px; }
+      .today .icon-btn { width: 42px; height: 42px; }
+      .today .icon-btn svg { width: 21px; height: 21px; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 8px 14px 2px; scrollbar-width: none; }
+      .chips::-webkit-scrollbar { display: none; }
+      .chip { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; font-size: 13px; white-space: nowrap; }
+      .thread { min-height: 0; padding: 12px 14px 10px; }
+      .composer { padding: 10px 12px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); gap: 8px; align-items: flex-end; }
+      .composer textarea { min-height: 56px; font-size: 20px; padding: 13px 14px; }
+      .composer .send-btn { flex: 0 0 92px; min-height: 56px; font-size: 18px; }
+      .composer .talk-btn { flex: 0 0 56px; min-width: 56px; width: 56px; height: 56px; min-height: 56px; padding: 0; font-size: 24px; border-radius: 50%; }
+      .composer .talk-btn.on { box-shadow: 0 0 0 3px rgba(255, 110, 88, 0.85), 0 0 26px rgba(255, 120, 80, 0.6); }
+      .stopbar { padding: 8px 14px 0; }
+      .stop-btn { min-height: 56px; font-size: 19px; }
+
+      .menu-panel {
+        flex: 1; min-height: 0; overflow-y: auto;
+        display: none;
+        margin: 8px 14px 10px; padding: 14px;
+        position: relative;
+        background: var(--glass-bg);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--panel-shadow);
+        backdrop-filter: blur(16px) saturate(140%);
+        -webkit-backdrop-filter: blur(16px) saturate(140%);
+      }
+      .menu-panel.open { display: block; animation: viewIn .3s ease both; }
+      .menu-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .menu-head h2 {
+        margin: 0; font-family: "Orbitron", sans-serif; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--gold-pale); font-size: 22px;
+      }
+      .menu-head .btn { min-height: 44px; padding: 6px 16px; font-size: 14px; }
+      .menu-panel .engine-line { margin: 10px 0 4px; text-align: left; font-size: 12px; }
+      .menu-actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 0; }
+      .menu-actions .study-main-btn, .menu-actions .btn { flex: 1 1 140px; min-height: 52px; font-size: 16px; }
+      .menu-panel .voicebar { margin: 12px 0 0; padding: 14px; }
+      .menu-yt { margin-top: 14px; }
+      .menu-yt .lbl { font-family: "Orbitron", sans-serif; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #c9b96a; font-weight: 700; }
+      .menu-yt .yt-row { padding: 8px 0 0; }
+      .menu-yt .yt-row a { min-height: 48px; font-size: 17px; }
+      @media (max-width: 560px) {
+        .topbar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+        .chip { flex-basis: auto; }
+        .today-text { font-size: 15px; }
+      }
+
+      /* ---------- v1.1 extras ---------- */
+      [hidden] { display: none !important; }
+      .used-note { margin-top: 8px; font-size: 14px; color: var(--ink-faint); letter-spacing: .02em; }
+      .tool-image { display: block; max-width: 100%; border-radius: 14px; margin-top: 10px; }
+      .learn-pop { display: inline-block; margin-top: 8px; margin-left: 8px; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--gold); background: rgba(255,207,77,.14); color: var(--gold-bright); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+      .msg { -webkit-touch-callout: none; }
+      .menu-extra .voicebar { margin: 12px 0 0; }
+      .toggle { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--ink-soft); min-height: 44px; cursor: pointer; }
+      .toggle input { width: 24px; height: 24px; accent-color: var(--gold); flex: 0 0 auto; }
+      select.key-input { appearance: auto; }
+      .tools-list { display: flex; flex-direction: column; gap: 2px; }
+      .tool-del { margin-left: auto; background: none; border: none; color: #ffb4a3; font: inherit; font-size: 14px; cursor: pointer; }
+      .tool-json { flex: 1 1 100%; min-height: 80px; font-size: 15px; resize: vertical; }
+      #councilModels { font-size: 15px; }
+
+      /* ===== 1.1.1: Connect OpenRouter ===== */
+      .or-connect { margin: 8px 14px 4px; padding: 14px; border-radius: 18px; border: 1px solid var(--line-bright); background: var(--glass-bg); text-align: center; }
+      .or-connect[hidden] { display: none; }
+      .or-connect .or-title { font-size: 19px; font-weight: 700; color: var(--gold-pale, #ffe9a8); margin: 0 0 4px; }
+      .or-connect .or-note { font-size: 16px; line-height: 1.4; margin: 0 0 10px; color: var(--ink-soft); }
+      .or-connect .or-status { font-size: 17px; line-height: 1.4; margin: 10px 0 0; }
+      .or-connect .or-status:empty { display: none; }
+      .or-big-btn { width: 100%; min-height: 68px; font-size: 20px !important; }
+      .or-menu-status { font-size: 16px; line-height: 1.4; }
+      .or-menu-status:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="starfield" aria-hidden="true"></div>
+    <div class="celestial" aria-hidden="true"></div>
+    <div class="app">
+      <header class="topbar">
+        <div class="wordmark">Invictus <em>2.0</em></div>
+        <div class="top-actions">
+          <button class="btn" id="learnedBtn" type="button">Learned</button>
+          <button class="btn gold" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel">Menu</button>
+        </div>
+      </header>
+
+      <section class="today" aria-label="Today">
+        <div class="today-text" id="todayText"></div>
+        <button class="icon-btn" id="todaySpeak" type="button" aria-label="Hear today read aloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
+        </button>
+      </section>
+
+      <nav class="chips" aria-label="Quick questions">
+        <button class="chip" type="button" data-prompt="Give me my money status: what has been collected so far, where the Hard Lock pace stands today, and what is closest to collecting. Short sentences, real numbers only.">Money status</button>
+        <button class="chip" type="button" data-prompt="What needs me personally right now? Only the things only I can do — my taps, sign-ins, and decisions. One short list, most urgent first.">What needs me</button>
+        <button class="chip" type="button" data-prompt="List my taps for today: the exact taps waiting on me, in the order I should do them, one line each, with what each one unlocks.">My taps today</button>
+      </nav>
+
+      <div class="stopbar" id="stopbar">
+        <button class="stop-btn" id="stopBtn" type="button">■ STOP TALKING</button>
+        <div class="listen-note" id="listenNote">Listening… just talk.</div>
+      </div>
+
+      <main class="thread" id="thread" aria-live="polite"></main>
+
+      <section class="learned" id="learned">
+        <h2>What she has learned</h2>
+        <p class="learned-meta" id="learnedMeta"></p>
+        <div class="learned-actions">
+          <button class="btn gold" id="studyBtnLearned" type="button">&#10022; Study</button>
+          <button class="btn" id="learnChatBtn" type="button">Learn from this chat</button>
+          <button class="btn" id="studyStopBtn" type="button" style="display:none">Stop studying</button>
+        </div>
+        <p class="study-status" id="studyStatus" aria-live="polite"></p>
+        <div class="notes-list" id="notesList"></div>
+        <div class="brief-body" id="briefBody"></div>
+        <details>
+          <summary>Her charter — the rules she runs on</summary>
+          <div class="charter-body" id="charterBody"></div>
+        </details>
+      </section>
+
+      <section class="menu-panel" id="menuPanel" aria-label="Menu" hidden>
+        <div class="menu-head">
+          <h2>Menu</h2>
+          <button class="btn" id="menuClose" type="button">Close</button>
+        </div>
+        <div class="engine-line">Engine: <b id="engineName">free outside engine — not asked yet</b></div>
+        <div class="menu-actions">
+          <button class="study-main-btn" id="studyBtnMain" type="button">&#10022; Study</button>
+          <button class="btn" id="learnChatChip" type="button">Learn from this chat</button>
+        </div>
+        <section class="voicebar" aria-label="Voice settings">
+          <div class="voice-row">
+            <span class="lbl">Voice</span>
+            <div class="seg" role="group" aria-label="Pick a voice">
+              <button type="button" id="voiceFemale">Her voice</button>
+              <button type="button" id="voiceMale">His voice</button>
+            </div>
+          </div>
+          <div class="voice-row">
+            <span class="lbl">Speed</span>
+            <div class="speed-wrap">
+              <input type="range" id="speed" min="0.75" max="1.25" step="0.05" value="0.9" aria-label="Speaking speed" />
+              <output id="speedOut">0.90×</output>
+            </div>
+          </div>
+          <div class="voice-row">
+            <span class="lbl">Engine key</span>
+            <input class="key-input" type="password" id="engineKey" placeholder="Your OpenRouter key (optional)" autocomplete="off" aria-label="Your OpenRouter API key" />
+            <button class="btn" id="engineKeySave" type="button">Save key</button>
+          </div>
+          <div class="voice-status" id="voiceStatus">Voice: built-in voice ready. Her neural voice loads the first time she speaks, if the network allows it.</div>
+          <p class="honesty">Your key stays on this phone. Without a key she uses free mode, and your brief is not sent there.</p>
+        </section>
+
+        <div class="menu-yt">
+          <div class="lbl">YouTube</div>
+            <div class="yt-row open" id="ytRow">
+          <a href="https://www.youtube.com/@FirstDropTechAI" target="_blank" rel="noopener">FirstDrop AI</a>
+          <a href="https://www.youtube.com/@BuckClipsYT" target="_blank" rel="noopener">Buck Clips</a>
+          <a href="https://www.youtube.com/@AIHonestlyYT" target="_blank" rel="noopener">AI, Honestly</a>
+        </div>
+
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <button class="btn gold talk-btn" id="talkBtn" type="button" aria-label="Talk, hands-free">🎙</button>
+        <textarea id="input" rows="2" placeholder="Type here, Buck…" aria-label="Message Invictus"></textarea>
+        <button class="send-btn" id="sendBtn" type="submit">SEND</button>
+      </form>
+    </div>
+
+    <noscript><p style="padding:20px;font-size:20px;">Invictus needs JavaScript turned on to talk.</p></noscript>
+
+    <script>
+      "use strict";
+      /* ===== Baked knowledge (read from Buck's own files at build time) ===== */
+      /* ===== Baked knowledge seed (APK copy only) =====
+         v1.1: on first run the seed is copied into on-device storage and the app
+         reads it from there. Live-update bundles ship with this seed set to null,
+         so hosted files never carry Buck's brief. */
+      var BAKED_SEED = null; /* BAKED_SEED_END: brief removed from hosted bundles; it lives only on the phone. */
+      var LS_BAKED = "invictus2.baked.v1";
+      var BAKED = { system: "", brief: "", charter: "" };
+      try {
+        var savedBaked = JSON.parse(localStorage.getItem(LS_BAKED) || "null");
+        if (savedBaked && typeof savedBaked.brief === "string" && savedBaked.brief) BAKED = savedBaked;
+      } catch (e) {}
+      if (!BAKED.brief && BAKED_SEED && BAKED_SEED.brief) {
+        BAKED = BAKED_SEED;
+        try { localStorage.setItem(LS_BAKED, JSON.stringify(BAKED)); } catch (e) {}
+      }
+      var SYSTEM_PROMPT = BAKED.system || "";
+      var BRIEF_TEXT = BAKED.brief || "";
+      var CHARTER_TEXT = BAKED.charter || "";
+
+      /* ===== Baked Today facts — every figure below comes from the brief ===== */
+      var HARDLOCK = {
+        start: "2026-12-21",
+        end: "2027-03-21",
+        totalDays: 90,
+        target: 100000,
+        collected: 0,
+        collectedAsOf: "Dec 26, 2026",
+        nextTap: "SAM.gov — send the photo of your EIN letter"
+      };
+
+      var LS_CHAT = "invictus2.chat.v1";
+      var LS_SET = "invictus2.settings.v1";
+      var BRAIN_URL = "https://text.pollinations.ai/openai";
+      var KOKORO_URL = "https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js";
+      var VOICES = { female: "af_heart", male: "am_michael" };
+
+      /* ===== Settings ===== */
+      var settings = { voice: "female", speed: 0.9, orkey: "" };
+      try {
+        var savedSet = JSON.parse(localStorage.getItem(LS_SET) || "null");
+        if (savedSet) {
+          if (savedSet.voice === "female" || savedSet.voice === "male") settings.voice = savedSet.voice;
+          var sp = parseFloat(savedSet.speed);
+          if (sp >= 0.75 && sp <= 1.25) settings.speed = sp;
+          if (typeof savedSet.orkey === "string") settings.orkey = savedSet.orkey;
+        }
+      } catch (e) {}
+      function saveSettings() {
+        try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {}
+      }
+
+      /* ===== DOM ===== */
+      function $(id) { return document.getElementById(id); }
+      var thread = $("thread"), input = $("input"), sendBtn = $("sendBtn"),
+          engineName = $("engineName"), voiceStatus = $("voiceStatus");
+
+      /* ===== Tiny markdown (escape first, then format) ===== */
+      function esc(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function inline(s) {
+        return esc(s)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+      function mdToHtml(md) {
+        var lines = String(md).split("\n"), out = [], list = null, para = [];
+        function flushPara() { if (para.length) { out.push("<p>" + para.map(inline).join("<br>") + "</p>"); para = []; } }
+        function flushList() { if (list) { out.push("</" + list + ">"); list = null; } }
+        lines.forEach(function (raw) {
+          var line = raw.replace(/\s+$/, "");
+          var h = line.match(/^(#{1,4})\s+(.*)$/);
+          var li = line.match(/^\s*[-*]\s+(.*)$/);
+          var ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+          if (h) { flushPara(); flushList(); var lvl = Math.min(h[1].length + 1, 4); out.push("<h" + lvl + ">" + inline(h[2]) + "</h" + lvl + ">"); }
+          else if (li) { flushPara(); if (list !== "ul") { flushList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(li[1]) + "</li>"); }
+          else if (ol) { flushPara(); if (list !== "ol") { flushList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(ol[1]) + "</li>"); }
+          else if (/^\s*(-{3,}|_{3,})\s*$/.test(line)) { flushPara(); flushList(); }
+          else if (line.trim() === "") { flushPara(); flushList(); }
+          else { para.push(line.trim()); }
+        });
+        flushPara(); flushList();
+        return out.join("");
+      }
+
+      /* ===== Conversation state ===== */
+      var messages = [];
+      try {
+        var savedChat = JSON.parse(localStorage.getItem(LS_CHAT) || "null");
+        if (Array.isArray(savedChat)) {
+          messages = savedChat.filter(function (m) {
+            return m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string";
+          }).slice(-60);
+        }
+      } catch (e) {}
+      function saveChat() {
+        try { localStorage.setItem(LS_CHAT, JSON.stringify(messages.slice(-60))); } catch (e) {}
+      }
+
+      /* ===== On-device learned store — her own notes, only on this device ===== */
+      var LS_LEARNED = "invictus_learned_notes";
+      var LS_LEARN_STATE = "invictus_learn_state";
+      function noteUid() { return "n-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
+      function buildSeedNotes() {
+        var parts = String(BRIEF_TEXT).split(/\n(?=## )/);
+        var notes = [];
+        parts.forEach(function (part, i) {
+          var m = part.match(/^##\s+(.+)\n?([\s\S]*)$/);
+          var title, body;
+          if (m) { title = m[1].trim(); body = m[2].trim(); }
+          else { title = "About this brief"; body = part.trim(); }
+          if (body) notes.push({ id: "seed-" + (i + 1), date: "2026-12-26T17:41:00-07:00", title: title, body: body, source: "Baked brief" });
+        });
+        return notes;
+      }
+      var learnedNotes = null;
+      try {
+        var savedNotes = JSON.parse(localStorage.getItem(LS_LEARNED) || "null");
+        if (Array.isArray(savedNotes) && savedNotes.length) {
+          learnedNotes = savedNotes.filter(function (n) {
+            return n && typeof n.title === "string" && typeof n.body === "string";
+          }).map(function (n) {
+            return { id: typeof n.id === "string" ? n.id : noteUid(), date: typeof n.date === "string" ? n.date : new Date().toISOString(), title: n.title, body: n.body, source: typeof n.source === "string" ? n.source : "conversation" };
+          });
+        }
+      } catch (e) {}
+      if (!learnedNotes || !learnedNotes.length) {
+        learnedNotes = buildSeedNotes();
+        try { localStorage.setItem(LS_LEARNED, JSON.stringify(learnedNotes)); } catch (e) {}
+      }
+      function saveNotes() {
+        try { localStorage.setItem(LS_LEARNED, JSON.stringify(learnedNotes)); } catch (e) {}
+      }
+      var learnState = { lastDistilledCount: messages.length, lastStudied: null, studyCursor: 0 };
+      try {
+        var savedLS = JSON.parse(localStorage.getItem(LS_LEARN_STATE) || "null");
+        if (savedLS) {
+          if (typeof savedLS.lastDistilledCount === "number") learnState.lastDistilledCount = savedLS.lastDistilledCount;
+          if (typeof savedLS.lastStudied === "string") learnState.lastStudied = savedLS.lastStudied;
+          if (typeof savedLS.studyCursor === "number") learnState.studyCursor = savedLS.studyCursor;
+        }
+      } catch (e) {}
+      function saveLearnState() {
+        try { localStorage.setItem(LS_LEARN_STATE, JSON.stringify(learnState)); } catch (e) {}
+      }
+      var expandedNotes = {};
+      function fmtNoteDate(iso) {
+        try { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
+        catch (e) { return ""; }
+      }
+      function setStudyStatus(t) {
+        var el = $("studyStatus");
+        if (el) el.textContent = t || "";
+      }
+      function renderNotes() {
+        var meta = $("learnedMeta"), list = $("notesList");
+        if (!meta || !list) return;
+        var last = learnState.lastStudied ? fmtNoteDate(learnState.lastStudied) : "not yet";
+        meta.innerHTML = "<b>" + learnedNotes.length + "</b> note" + (learnedNotes.length === 1 ? "" : "s") + " learned · Last studied: <b>" + esc(last) + "</b>";
+        list.innerHTML = "";
+        if (!learnedNotes.length) {
+          var empty = document.createElement("p");
+          empty.className = "notes-empty";
+          empty.textContent = "No notes yet. Chat with her, tap Learn from this chat, or tap Study and she will start learning on her own.";
+          list.appendChild(empty);
+          return;
+        }
+        learnedNotes.forEach(function (note) {
+          var card = document.createElement("div");
+          card.className = "note-card" + (expandedNotes[note.id] ? " open" : "");
+          var head = document.createElement("button");
+          head.type = "button";
+          head.className = "note-head";
+          head.setAttribute("aria-expanded", expandedNotes[note.id] ? "true" : "false");
+          var t = document.createElement("span");
+          t.className = "note-title";
+          t.textContent = note.title;
+          var sub = document.createElement("span");
+          sub.className = "note-sub";
+          sub.textContent = fmtNoteDate(note.date) + " · " + note.source + (expandedNotes[note.id] ? " · tap to close" : " · tap to read");
+          head.appendChild(t);
+          head.appendChild(sub);
+          head.addEventListener("click", function () {
+            expandedNotes[note.id] = !expandedNotes[note.id];
+            renderNotes();
+          });
+          var body = document.createElement("div");
+          body.className = "note-body";
+          body.innerHTML = mdToHtml(note.body);
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "note-del";
+          del.textContent = "Delete this note";
+          del.addEventListener("click", function () {
+            learnedNotes = learnedNotes.filter(function (n) { return n.id !== note.id; });
+            delete expandedNotes[note.id];
+            saveNotes();
+            renderNotes();
+          });
+          card.appendChild(head);
+          card.appendChild(body);
+          card.appendChild(del);
+          list.appendChild(card);
+        });
+      }
+      function addLearnedNote(title, body, source) {
+        var note = { id: noteUid(), date: new Date().toISOString(), title: String(title || "Note").slice(0, 140), body: String(body || ""), source: source || "conversation" };
+        if (!note.body) return null;
+        learnedNotes.unshift(note);
+        saveNotes();
+        renderNotes();
+        return note;
+      }
+      /* Her own brief, self-updating: newest ~12 learned notes, sane budget.
+         Keyed mode: every note, baked seeds included. Free mode: only notes
+         she learned herself on this device — the baked brief never travels. */
+      function buildLearnedSection(keyed) {
+        var pool = keyed ? learnedNotes.slice(0, 12) : learnedNotes.filter(function (n) { return n.source !== "Baked brief"; }).slice(0, 12);
+        if (!pool.length) return "";
+        var out = "", budget = 6000;
+        for (var i = 0; i < pool.length; i++) {
+          var chunk = "### " + pool[i].title + "\n" + pool[i].body + "\n(Source: " + pool[i].source + ", " + fmtNoteDate(pool[i].date) + ")\n\n";
+          if (out.length + chunk.length > budget) { chunk = chunk.slice(0, Math.max(0, budget - out.length)); out += chunk; break; }
+          out += chunk;
+        }
+        return out.trim();
+      }
+
+      var SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+
+      function addBubble(role, content, isError) {
+        var div = document.createElement("div");
+        div.className = "msg " + (role === "user" ? "user" : "bot") + (isError ? " error" : "");
+        div.innerHTML = mdToHtml(content);
+        if (role === "assistant") {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "hear";
+          b.innerHTML = SPEAKER_SVG + "<span>Hear it</span>";
+          b.addEventListener("click", function () { speak(content); });
+          div.appendChild(b);
+        }
+        thread.appendChild(div);
+        thread.scrollTop = thread.scrollHeight;
+        return div;
+      }
+      function renderAll() {
+        thread.innerHTML = "";
+        messages.forEach(function (m) { addBubble(m.role, m.content, false); });
+        thread.scrollTop = thread.scrollHeight;
+      }
+
+      /* ===== Today strip ===== */
+      function denverToday() {
+        try {
+          var parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Denver", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+          var y, mo, d;
+          parts.forEach(function (p) { if (p.type === "year") y = +p.value; if (p.type === "month") mo = +p.value; if (p.type === "day") d = +p.value; });
+          return new Date(Date.UTC(y, mo - 1, d));
+        } catch (e) {
+          var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+        }
+      }
+      function money(n) { return "$" + n.toLocaleString("en-US"); }
+      var todayInfo = (function () {
+        var start = new Date(HARDLOCK.start + "T00:00:00Z");
+        var end = new Date(HARDLOCK.end + "T00:00:00Z");
+        var today = denverToday();
+        var day = Math.floor((today - start) / 86400000) + 1;
+        var line, spoken;
+        if (day < 1) {
+          line = "Hard Lock starts Dec 21 · " + money(HARDLOCK.collected) + " collected · <span class='tap'>Next tap: " + esc(HARDLOCK.nextTap) + "</span>";
+          spoken = "The Hard Lock has not started yet. " + HARDLOCK.collected + " dollars collected. Your next tap: " + HARDLOCK.nextTap + ".";
+        } else if (today > end) {
+          line = "Hard Lock window closed Mar 21, 2027 · " + money(HARDLOCK.collected) + " collected of " + money(HARDLOCK.target);
+          spoken = "The Hard Lock window closed on March 21st. " + HARDLOCK.collected + " dollars collected of the " + HARDLOCK.target.toLocaleString("en-US") + " dollar target.";
+        } else {
+          line = "<span class='day'>Day " + day + " of " + HARDLOCK.totalDays + "</span> · " + money(HARDLOCK.collected) + " collected of " + money(HARDLOCK.target) + " · <span class='tap'>Next tap: " + esc(HARDLOCK.nextTap) + "</span>";
+          spoken = "Day " + day + " of " + HARDLOCK.totalDays + ". " + HARDLOCK.collected + " dollars collected of the " + HARDLOCK.target.toLocaleString("en-US") + " dollar Hard Lock. Your next tap: " + HARDLOCK.nextTap + ".";
+        }
+        return { line: line, spoken: spoken };
+      })();
+      $("todayText").innerHTML = todayInfo.line;
+      $("todaySpeak").addEventListener("click", function () { speak(todayInfo.spoken); });
+
+      /* ===== Brain =====
+         With Buck's own OpenRouter key: everything (brief included) runs on HIS
+         account. Without it: the free Pollinations endpoint gets only a minimal
+         persona line with NO business data, plus the recent chat — the charter
+         and knowledge brief are never sent to the free endpoint. */
+      var OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
+      var FREE_PERSONA = "You are Invictus 2.0, Buck Barney's personal assistant, running in free mode without access to his business records. Answer briefly, plainly, and helpfully from general knowledge. If Buck asks about his business specifics — money collected, taps, deadlines, partners — say plainly that free mode cannot see his brief, and that adding his own free OpenRouter key in the Engine key field turns the full brief on, on his own account.";
+      var sending = false;
+      /* One engine caller for chat, learning, and study — same privacy split:
+         her own OpenRouter key if Buck set one, otherwise the free engine. */
+      function callEngineRaw(systemContent, convo) {
+        var keyed = !!(settings.orkey && settings.orkey.trim());
+        var url = keyed ? OPENROUTER_URL : BRAIN_URL;
+        var headers = { "Content-Type": "application/json" };
+        if (keyed) headers["Authorization"] = "Bearer " + settings.orkey.trim();
+        var payload = {
+          model: keyed ? "openrouter/free" : "openai",
+          temperature: 0.4,
+          messages: [{ role: "system", content: systemContent }].concat(convo)
+        };
+        function attempt(n) {
+          return fetch(url, {
+            method: "POST",
+            headers: headers,
+            body: JSON.stringify(payload)
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (data) {
+            if (data && data.model) engineName.textContent = data.model;
+            return data;
+          }).catch(function (err) {
+            if (n < 1) return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return attempt(n + 1); });
+            throw err;
+          });
+        }
+        return attempt(0);
+      }
+      function extractReply(data) {
+        if (data && data.choices && data.choices[0]) {
+          var c = data.choices[0];
+          return (c.message && c.message.content) || c.text || "";
+        }
+        return "";
+      }
+      function buildSystemPrompt() {
+        var keyed = !!(settings.orkey && settings.orkey.trim());
+        var learned = buildLearnedSection(keyed);
+        if (keyed) {
+          return SYSTEM_PROMPT + (learned ? "\n\n---\n\n# What I have learned (my own on-device notes, newest first)\n" + learned : "");
+        }
+        return FREE_PERSONA + (learned ? "\n\nWhat you have learned on this device — your own notes from your conversations with Buck and your own study (your baked business brief is NOT included in free mode):\n" + learned : "");
+      }
+      function askBrain() {
+        var keyed = !!(settings.orkey && settings.orkey.trim());
+        return callEngineRaw(buildSystemPrompt(), messages.slice(keyed ? -12 : -8));
+      }
+
+      /* ===== She learns from every conversation (silent on failure) ===== */
+      var distilling = false;
+      function parseLearnedNotes(text) {
+        var out = [];
+        try {
+          var m = String(text).match(/\[[\s\S]*\]/);
+          if (m) {
+            var arr = JSON.parse(m[0]);
+            if (Array.isArray(arr)) {
+              arr.forEach(function (o) {
+                if (o && typeof o.title === "string" && typeof o.body === "string" && o.body.trim()) {
+                  out.push({ title: o.title.trim(), body: o.body.trim() });
+                }
+              });
+            }
+          }
+        } catch (e) {}
+        return out.slice(0, 3);
+      }
+      function distillFromChat(manual) {
+        if (distilling || messages.length < 2) return Promise.resolve(false);
+        distilling = true;
+        if (manual) setStudyStatus("Learning from this chat…");
+        var convo = messages.slice(-12).map(function (m) { return { role: m.role, content: m.content }; });
+        var instruction = "You are Invictus 2.0 performing your own learning step. Read the conversation that follows and extract durable knowledge worth keeping: facts, decisions, preferences, and lessons about Buck Barney, his business (Barney On Demand), and anything researched. Ignore small talk and anything already obvious. Return ONLY a JSON array of 1 to 3 objects, each exactly {\"title\": \"short clear title\", \"body\": \"a short self-contained note, 2-5 sentences\"}. If nothing durable was learned, return []. No other text.";
+        return callEngineRaw(instruction, convo).then(function (data) {
+          var notes = parseLearnedNotes(extractReply(data));
+          learnState.lastDistilledCount = messages.length;
+          saveLearnState();
+          if (notes.length) {
+            var first = null;
+            /* unshift in order so the first returned note ends up on top */
+            for (var i = notes.length - 1; i >= 0; i--) first = addLearnedNote(notes[i].title, notes[i].body, "conversation");
+            setStudyStatus("Learned: " + (first ? first.title : notes[0].title));
+            return true;
+          }
+          if (manual) setStudyStatus("Nothing new to keep from this chat yet.");
+          return false;
+        }).catch(function () {
+          /* Failures are silent — no error spam in chat. */
+          return false;
+        }).finally(function () { distilling = false; });
+      }
+
+      /* ===== Study mode — she researches on her own while the app is open ===== */
+      var STUDY_TOPICS = [
+        "missed-call recovery for dental and medical offices",
+        "practice marketing for dental and medical offices",
+        "grants for small rural businesses",
+        "new AI tools and agent browsers like Obscura",
+        "government contracting basics for small businesses",
+        "photo restoration techniques",
+        "family-history products people buy",
+        "Christian marriage encouragement content"
+      ];
+      var studying = false, studyStop = false;
+      function fetchWithTimeout(url, ms) {
+        if (typeof AbortController === "undefined") return fetch(url);
+        var ctl = new AbortController();
+        var timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 9000);
+        return fetch(url, { signal: ctl.signal }).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+      }
+      function fetchWikiMaterial(topic) {
+        var searchUrl = "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(topic) + "&srlimit=1&format=json&origin=*";
+        return fetchWithTimeout(searchUrl, 9000).then(function (r) {
+          if (!r.ok) throw new Error("wiki search");
+          return r.json();
+        }).then(function (data) {
+          var hits = data && data.query && data.query.search;
+          if (!hits || !hits.length) throw new Error("wiki empty");
+          var title = hits[0].title;
+          return fetchWithTimeout("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title), 9000).then(function (r) {
+            if (!r.ok) throw new Error("wiki summary");
+            return r.json();
+          }).then(function (sum) {
+            var extract = (sum && sum.extract) || (hits[0].snippet || "").replace(/<[^>]+>/g, "");
+            if (!extract) throw new Error("wiki no extract");
+            return { source: "Wikipedia", text: ("Wikipedia article: " + title + "\n" + extract).slice(0, 3500) };
+          });
+        });
+      }
+      function fetchHNMaterial(topic) {
+        var url = "https://hn.algolia.com/api/v1/search?query=" + encodeURIComponent(topic) + "&tags=story&hitsPerPage=5";
+        return fetchWithTimeout(url, 9000).then(function (r) {
+          if (!r.ok) throw new Error("hn");
+          return r.json();
+        }).then(function (data) {
+          var hits = (data && data.hits) || [];
+          var lines = [];
+          hits.forEach(function (h) { if (h && h.title) lines.push("- " + h.title + (h.url ? " (" + h.url + ")" : "")); });
+          if (!lines.length) throw new Error("hn empty");
+          return { source: "Hacker News", text: ("Recent Hacker News stories matching the topic:\n" + lines.join("\n")).slice(0, 3500) };
+        });
+      }
+      function parseStudyNote(text, topic) {
+        try {
+          var m = String(text).match(/\{[\s\S]*\}/);
+          if (m) {
+            var o = JSON.parse(m[0]);
+            if (o && typeof o.body === "string" && o.body.trim()) {
+              return { title: (typeof o.title === "string" && o.title.trim()) ? o.title.trim() : topic, body: o.body.trim() };
+            }
+          }
+        } catch (e) {}
+        var raw = String(text || "").trim();
+        if (raw) return { title: topic.charAt(0).toUpperCase() + topic.slice(1), body: raw.slice(0, 1800) };
+        return null;
+      }
+      function studyOneTopic(topic) {
+        setStudyStatus("Studying: " + topic + "…");
+        return fetchWikiMaterial(topic).catch(function () {
+          return fetchHNMaterial(topic);
+        }).catch(function () {
+          return null;
+        }).then(function (material) {
+          if (studyStop) return null;
+          var instruction = "You are Invictus 2.0 studying on your own so you keep learning without anyone's help. Write ONE tight study note on the topic in the user message. Return ONLY a JSON object exactly {\"title\": \"short clear title\", \"body\": \"the note\"}. The body must contain: the key facts, why it matters to Buck Barney and Barney On Demand, and one usable idea he could act on. Keep it tight — 4 to 7 sentences. No other text.";
+          var userMsg = "Topic: " + topic + "\n\n" + (material
+            ? "Fresh material fetched live from " + material.source + " — base the note on it:\n" + material.text
+            : "No fresh material could be fetched. Write the note from your own knowledge.");
+          return callEngineRaw(instruction, [{ role: "user", content: userMsg }]).then(function (data) {
+            var note = parseStudyNote(extractReply(data), topic);
+            if (!note) return null;
+            var saved = addLearnedNote(note.title, note.body, material ? material.source : "engine knowledge");
+            if (saved) setStudyStatus("Learned: " + saved.title);
+            return saved;
+          });
+        });
+      }
+      function paintStudyButtons() {
+        var stop = $("studyStopBtn");
+        if (stop) stop.style.display = studying ? "" : "none";
+        var m = $("studyBtnMain"), l = $("studyBtnLearned");
+        if (m) m.disabled = studying;
+        if (l) l.disabled = studying;
+      }
+      function runStudySession() {
+        if (studying) return;
+        studying = true;
+        studyStop = false;
+        paintStudyButtons();
+        setLearnedOpen(true);
+        var start = ((learnState.studyCursor % STUDY_TOPICS.length) + STUDY_TOPICS.length) % STUDY_TOPICS.length;
+        var rotated = STUDY_TOPICS.slice(start).concat(STUDY_TOPICS.slice(0, start));
+        var titleTopics = [];
+        learnedNotes.forEach(function (n) {
+          if (n.source !== "Baked brief" && titleTopics.indexOf(n.title) === -1 && rotated.indexOf(n.title) === -1) titleTopics.push(n.title);
+        });
+        var picks = rotated.concat(titleTopics).slice(0, 3);
+        learnState.studyCursor = (start + 3) % STUDY_TOPICS.length;
+        saveLearnState();
+        var made = 0;
+        function step(i) {
+          if (studyStop || i >= picks.length) {
+            studying = false;
+            learnState.lastStudied = new Date().toISOString();
+            saveLearnState();
+            renderNotes();
+            paintStudyButtons();
+            setStudyStatus(studyStop ? "Study stopped. " + made + " new note" + (made === 1 ? "" : "s") + " kept on this device." : "Study session done — " + made + " new note" + (made === 1 ? "" : "s") + " kept on this device.");
+            return;
+          }
+          studyOneTopic(picks[i]).then(function (saved) {
+            if (saved) made++;
+          }).catch(function () {
+            /* Silent — she moves on to the next topic. */
+          }).finally(function () { step(i + 1); });
+        }
+        step(0);
+      }
+
+      function send(text) {
+        text = (text || "").trim();
+        if (!text || sending) return;
+        stopSpeaking();
+        messages.push({ role: "user", content: text });
+        addBubble("user", text, false);
+        saveChat();
+        input.value = "";
+        sending = true;
+        sendBtn.disabled = true;
+        var typing = document.createElement("div");
+        typing.className = "msg bot typing";
+        typing.textContent = "Thinking…";
+        thread.appendChild(typing);
+        thread.scrollTop = thread.scrollHeight;
+
+        askBrain().then(function (data) {
+          typing.remove();
+          var reply = "";
+          if (data && data.choices && data.choices[0]) {
+            var c = data.choices[0];
+            reply = (c.message && c.message.content) || c.text || "";
+          }
+          if (data && data.model) engineName.textContent = data.model;
+          if (!reply) reply = "The engine answered with nothing that time. Ask me again.";
+          messages.push({ role: "assistant", content: reply });
+          addBubble("assistant", reply, false);
+          saveChat();
+          /* Every 6th exchanged message, she quietly distills what she learned. */
+          if (messages.length - learnState.lastDistilledCount >= 6) distillFromChat(false);
+          if (talkMode) speak(reply, afterSpokenReply);
+        }).catch(function () {
+          typing.remove();
+          addBubble("assistant", "The free brain didn't answer — it may be busy or the connection dropped. Your words are saved right here. Tap SEND to try again, or ask me in a minute.", true);
+          if (talkMode) { setTalk(false); }
+        }).finally(function () {
+          sending = false;
+          sendBtn.disabled = false;
+        });
+      }
+
+      $("composer").addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
+      });
+      document.querySelectorAll(".chip[data-prompt]").forEach(function (chip) {
+        chip.addEventListener("click", function () { send(chip.getAttribute("data-prompt")); });
+      });
+
+      /* ===== Learned view ===== */
+      $("briefBody").innerHTML = mdToHtml(BRIEF_TEXT);
+      $("charterBody").innerHTML = mdToHtml(CHARTER_TEXT);
+      var learnedOpen = false;
+      function setLearnedOpen(open) {
+        learnedOpen = !!open;
+        if (learnedOpen && typeof setMenuOpen === "function") setMenuOpen(false);
+        $("learned").classList.toggle("open", learnedOpen);
+        thread.style.display = learnedOpen ? "none" : "";
+        $("learnedBtn").textContent = learnedOpen ? "Chat" : "Learned";
+        $("learnedBtn").classList.toggle("on", learnedOpen);
+        if (learnedOpen) renderNotes();
+      }
+      $("learnedBtn").addEventListener("click", function () { setLearnedOpen(!learnedOpen); });
+      $("studyBtnMain").addEventListener("click", runStudySession);
+      $("studyBtnLearned").addEventListener("click", runStudySession);
+      $("studyStopBtn").addEventListener("click", function () {
+        studyStop = true;
+        setStudyStatus("Stopping study…");
+      });
+      $("learnChatChip").addEventListener("click", function () { setLearnedOpen(true); distillFromChat(true); });
+      $("learnChatBtn").addEventListener("click", function () { distillFromChat(true); });
+      renderNotes();
+
+      /* ===== Voice: Kokoro neural in-browser, built-in fallback ===== */
+      var kokoro = null, kokoroState = "idle", kokoroLoading = null;
+      var currentAudio = null, speakingNow = false;
+
+      function setVoiceStatus(t) { voiceStatus.textContent = t; }
+
+      function loadKokoro() {
+        if (kokoro) return Promise.resolve(kokoro);
+        if (kokoroLoading) return kokoroLoading;
+        kokoroState = "loading";
+        setVoiceStatus("Voice: her neural voice is loading (one-time setup)… the built-in voice covers until it's ready.");
+        kokoroLoading = import(KOKORO_URL).then(function (mod) {
+          var device = (typeof navigator !== "undefined" && navigator.gpu) ? "webgpu" : "wasm";
+          return mod.KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-ONNX", { dtype: "q8", device: device })
+            .catch(function () {
+              if (device === "wasm") throw new Error("wasm load failed");
+              return mod.KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-ONNX", { dtype: "q8", device: "wasm" });
+            });
+        }).then(function (tts) {
+          kokoro = tts;
+          kokoroState = "ready";
+          setVoiceStatus("Voice: her neural voice is ready — it runs on this device, no account, no fees.");
+          return tts;
+        }).catch(function () {
+          kokoroState = "failed";
+          setVoiceStatus("Voice: neural voice couldn't load here, so the built-in voice is speaking. Chat works the same either way.");
+          return null;
+        });
+        return kokoroLoading;
+      }
+
+      function cleanForSpeech(text) {
+        return String(text)
+          .replace(/```[\s\S]*?```/g, " ")
+          .replace(/`([^`]+)`/g, "$1")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+          .replace(/[#>*_~|]/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function pickBuiltinVoice() {
+        try {
+          var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+          var en = vs.filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+          var pool = en.length ? en : vs;
+          var want = settings.voice === "female"
+            ? ["Samantha", "Zira", "Google US English", "Female", "Jenny", "Aria"]
+            : ["Daniel", "David", "Google UK English Male", "Male", "Guy", "Christopher"];
+          for (var i = 0; i < want.length; i++) {
+            for (var j = 0; j < pool.length; j++) {
+              if (pool[j].name.indexOf(want[i]) !== -1) return pool[j];
+            }
+          }
+          return pool[0] || null;
+        } catch (e) { return null; }
+      }
+      if ("speechSynthesis" in window) { speechSynthesis.onvoiceschanged = function () {}; }
+
+      function speakBuiltin(text, onend) {
+        if (!("speechSynthesis" in window)) { if (onend) onend(); return; }
+        speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        var v = pickBuiltinVoice();
+        if (v) u.voice = v;
+        u.rate = settings.speed;
+        u.pitch = 1;
+        var done = false;
+        function finish() { if (!done) { done = true; speakingNow = false; if (onend) onend(); } }
+        u.onend = finish;
+        u.onerror = finish;
+        speakingNow = true;
+        speechSynthesis.speak(u);
+        /* Safety: some browsers never fire onend for long text. */
+        setTimeout(function () { if (done) return; if (!speechSynthesis.speaking && !speechSynthesis.pending) finish(); }, Math.max(4000, text.length * 130 / settings.speed));
+      }
+
+      function speakWithKokoro(tts, text, onend) {
+        var chunks = text.match(/[^.!?\n]+[.!?]*\s*/g) || [text];
+        var idx = 0, stopped = false;
+        function finish() { speakingNow = false; if (onend) onend(); }
+        function next() {
+          if (stopped || idx >= chunks.length) { finish(); return; }
+          var chunk = chunks[idx++].trim();
+          if (!chunk) { next(); return; }
+          tts.generate(chunk, { voice: VOICES[settings.voice], speed: settings.speed }).then(function (audio) {
+            if (stopped) { finish(); return; }
+            var blob = audio.toBlob();
+            var url = URL.createObjectURL(blob);
+            var a = new Audio(url);
+            currentAudio = a;
+            a.onended = function () { URL.revokeObjectURL(url); next(); };
+            a.onerror = function () { URL.revokeObjectURL(url); next(); };
+            speakingNow = true;
+            var p = a.play();
+            if (p && p.catch) p.catch(function () { next(); });
+          }).catch(function () { speakBuiltin(chunks.slice(idx - 1).join(" "), onend); });
+        }
+        window.__kokoroStop = function () { stopped = true; if (currentAudio) { try { currentAudio.pause(); } catch (e) {} } };
+        next();
+      }
+
+      function speak(text, onend) {
+        var clean = cleanForSpeech(text);
+        if (!clean) { if (onend) onend(); return; }
+        stopSpeaking();
+        if (kokoroState === "ready" && kokoro) { speakWithKokoro(kokoro, clean, onend); return; }
+        if (kokoroState === "idle") { loadKokoro(); }
+        speakBuiltin(clean, onend);
+      }
+
+      function stopSpeaking() {
+        if ("speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch (e) {} }
+        if (window.__kokoroStop) { try { window.__kokoroStop(); } catch (e) {} window.__kokoroStop = null; }
+        if (currentAudio) { try { currentAudio.pause(); } catch (e) {} currentAudio = null; }
+        speakingNow = false;
+      }
+
+      /* ===== Voice settings UI ===== */
+      var speedInput = $("speed"), speedOut = $("speedOut");
+      function paintSettings() {
+        $("voiceFemale").classList.toggle("on", settings.voice === "female");
+        $("voiceMale").classList.toggle("on", settings.voice === "male");
+        speedInput.value = settings.speed;
+        speedOut.textContent = settings.speed.toFixed(2) + "×";
+      }
+      $("voiceFemale").addEventListener("click", function () { settings.voice = "female"; saveSettings(); paintSettings(); speak("This is my voice, Buck."); });
+      $("voiceMale").addEventListener("click", function () { settings.voice = "male"; saveSettings(); paintSettings(); speak("And this is the other voice."); });
+      speedInput.addEventListener("input", function () {
+        settings.speed = parseFloat(speedInput.value) || 0.9;
+        speedOut.textContent = settings.speed.toFixed(2) + "×";
+        saveSettings();
+      });
+      paintSettings();
+
+      /* ===== Engine key (Buck's own OpenRouter key, stored on-device only) ===== */
+      var keyInput = $("engineKey");
+      function paintEngine() {
+        if (settings.orkey) {
+          keyInput.value = "";
+          keyInput.placeholder = "Key saved on this device — paste to replace";
+          engineName.textContent = "your OpenRouter key — full brief, your account";
+        } else {
+          keyInput.placeholder = "Your OpenRouter key (optional)";
+          engineName.textContent = "free mode (Pollinations) — brief stays on this device";
+        }
+      }
+      $("engineKeySave").addEventListener("click", function () {
+        settings.orkey = keyInput.value.trim();
+        saveSettings();
+        paintEngine();
+        addBubble("assistant", settings.orkey
+          ? "Key saved on this device. From here on I think on your own OpenRouter account, with everything I know — and your brief never goes to the free engine."
+          : "Key cleared. I am back in free mode: the outside engine answers without my brief, and nothing from my Learned file is sent to it.", false);
+      });
+      paintEngine();
+
+      /* ===== Talk mode: hands-free loop ===== */
+      var talkMode = false, recog = null, recogActive = false;
+
+      /* ===== Android app wrapper (Capacitor) support — added by Takeover =====
+         Android's WebView has no webkitSpeechRecognition, so inside the Android
+         app Talk mode uses the phone's own speech recognizer through the
+         Capacitor SpeechRecognition plugin. In a normal browser nothing here runs. */
+      var NATIVE_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+      if (NATIVE_APP) {
+        (function () {
+          var P = window.Capacitor.Plugins && window.Capacitor.Plugins.SpeechRecognition;
+          if (!P) return;
+          function NativeSR() {
+            this.lang = "en-US";
+            this.onresult = null; this.onend = null; this.onerror = null;
+            this._dead = false;
+          }
+          NativeSR.prototype.start = function () {
+            var self = this;
+            function fail(code) { if (!self._dead && self.onerror) self.onerror({ error: code }); }
+            function end() { if (self.onend) self.onend(); }
+            P.checkPermissions().then(function (st) {
+              if (st && st.speechRecognition === "granted") return st;
+              return P.requestPermissions();
+            }).then(function (st) {
+              if (self._dead) { end(); return; }
+              if (!st || st.speechRecognition !== "granted") { fail("not-allowed"); end(); return; }
+              return P.start({ language: self.lang || "en-US", maxResults: 1, partialResults: false, popup: false }).then(function (res) {
+                var m = (res && res.matches) || [];
+                var said = m.length ? String(m[0] || "").trim() : "";
+                if (said && !self._dead && self.onresult) {
+                  var alt = { transcript: said, confidence: 1 };
+                  var result = [alt]; result.isFinal = true;
+                  self.onresult({ results: [result], resultIndex: 0 });
+                }
+                end();
+              }, function (err) {
+                var msg = String((err && (err.message || err.errorMessage)) || err || "");
+                fail(/permission/i.test(msg) ? "not-allowed" : "no-speech");
+                end();
+              });
+            }).catch(function () { fail("not-allowed"); end(); });
+          };
+          NativeSR.prototype.stop = function () {
+            this._dead = true;
+            try { P.stop(); } catch (e) {}
+          };
+          NativeSR.prototype.abort = NativeSR.prototype.stop;
+          window.SpeechRecognition = NativeSR;
+          window.webkitSpeechRecognition = NativeSR;
+        })();
+
+        /* Links that open a new tab (YouTube row) do nothing in a WebView.
+           Send them to the main frame so the app hands them to the phone's browser. */
+        document.addEventListener("click", function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[target="_blank"]') : null;
+          if (!a || !/^https?:/i.test(a.href)) return;
+          e.preventDefault();
+          window.location.href = a.href;
+        }, true);
+      }
+
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+      function setTalk(on) {
+        talkMode = on;
+        $("stopbar").classList.toggle("open", on);
+        $("talkBtn").classList.toggle("on", on);
+        $("talkBtn").setAttribute("aria-pressed", on ? "true" : "false");
+        $("talkBtn").setAttribute("aria-label", on ? "Talk is on, tap to stop" : "Talk, hands-free");
+        if (!on) {
+          stopSpeaking();
+          if (recog && recogActive) { try { recog.stop(); } catch (e) {} }
+          recogActive = false;
+        }
+      }
+      function listen() {
+        if (!talkMode || !SR || sending || speakingNow) return;
+        try {
+          recog = new SR();
+          recog.lang = "en-US";
+          recog.interimResults = false;
+          recog.maxAlternatives = 1;
+          recog.onresult = function (ev) {
+            var said = "";
+            for (var i = 0; i < ev.results.length; i++) said += ev.results[i][0].transcript;
+            said = said.trim();
+            if (said) { $("listenNote").textContent = "Heard you — thinking…"; send(said); }
+          };
+          recog.onend = function () {
+            recogActive = false;
+            if (talkMode && !sending && !speakingNow) setTimeout(listen, 350);
+          };
+          recog.onerror = function (ev) {
+            recogActive = false;
+            if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+              setTalk(false);
+              addBubble("assistant", "Talk mode needs mic permission. Allow the microphone for this page, then tap Talk again — typing and Hear it work either way.", true);
+            } else if (talkMode && !sending && !speakingNow) {
+              setTimeout(listen, 600);
+            }
+          };
+          recogActive = true;
+          $("listenNote").textContent = "Listening… just talk.";
+          recog.start();
+        } catch (e) { recogActive = false; }
+      }
+      function afterSpokenReply() {
+        if (talkMode) setTimeout(listen, 250);
+      }
+      $("talkBtn").addEventListener("click", function () {
+        if (talkMode) { setTalk(false); return; }
+        if (!SR) {
+          addBubble("assistant", "This browser doesn't offer mic listening, so Talk mode can't run here — typing and the Hear it buttons still work. Chrome on your phone handles Talk best.", true);
+          return;
+        }
+        setTalk(true);
+        /* Warm the neural voice in the background while the loop starts. */
+        if (kokoroState === "idle") loadKokoro();
+        listen();
+      });
+      $("stopBtn").addEventListener("click", function () { setTalk(false); });
+
+      /* ===== Menu: voice, speed, engine key, Study, learning, YouTube ===== */
+      var menuOpen = false;
+      function setMenuOpen(open) {
+        menuOpen = !!open;
+        var panel = $("menuPanel");
+        panel.hidden = !menuOpen;
+        panel.classList.toggle("open", menuOpen);
+        $("menuBtn").setAttribute("aria-expanded", menuOpen ? "true" : "false");
+        $("menuBtn").classList.toggle("on", menuOpen);
+        if (menuOpen && learnedOpen) setLearnedOpen(false);
+        thread.style.display = (menuOpen || learnedOpen) ? "none" : "";
+        if (!menuOpen && !learnedOpen) thread.scrollTop = thread.scrollHeight;
+      }
+      $("menuBtn").addEventListener("click", function () { setMenuOpen(!menuOpen); });
+      $("menuClose").addEventListener("click", function () { setMenuOpen(false); });
+      $("studyBtnMain").addEventListener("click", function () { setMenuOpen(false); });
+      $("learnChatChip").addEventListener("click", function () { setMenuOpen(false); });
+
+      /* =====================================================================
+         Invictus 1.1 additions: live updates, tools, model picker, persona,
+         faster learning, Council mode. Added by Takeover.
+         ===================================================================== */
+      var WEB_VERSION = 111;
+      var WEB_VERSION_LABEL = "1.1.1";
+      var UPDATE_URL = "https://buckrbarney.github.io/invictus-updates/version.json"; /* single place to change the update host */
+      var LS_UPD_HTML = "invictus.update.html";
+      var LS_UPD_VER = "invictus.update.webVersion";
+      var LS_UPD_PENDING = "invictus.update.pending";
+      var LS_PREFS = "invictus2.prefs.v11";
+      var LS_KEYS = "invictus2.toolkeys.v11";
+      var LS_CUSTOM_TOOLS = "invictus2.customtools.v11";
+      var LS_HOSTED_TOOLS = "invictus2.hostedtools.v11";
+
+      /* This copy started fine: clear the loader's "pending" flag. */
+      try { localStorage.removeItem(LS_UPD_PENDING); } catch (e) {}
+
+      function lsGet(k, fallback) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? fallback : v; } catch (e) { return fallback; } }
+      function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+      var prefs = lsGet(LS_PREFS, {});
+      if (typeof prefs !== "object" || !prefs) prefs = {};
+      function savePrefs() { lsSet(LS_PREFS, prefs); }
+      var toolKeys = lsGet(LS_KEYS, {});
+      if (typeof toolKeys !== "object" || !toolKeys) toolKeys = {};
+
+      var VENICE_MODEL = "cognitivecomputations/dolphin-mistral-24b-venice-edition";
+      var MODEL_CHOICES = [
+        { id: VENICE_MODEL, label: "Venice Uncensored (Dolphin Mistral 24B) — default" },
+        { id: "z-ai/glm-5.3:free", label: "GLM 5.3 (free)" },
+        { id: "nvidia/nemotron-3-ultra-550b-a55b:free", label: "NVIDIA Nemotron 3 Ultra (free)" },
+        { id: "google/gemma-4-31b-it:free", label: "Google Gemma 4 31B (free)" },
+        { id: "openrouter/free", label: "OpenRouter free router" }
+      ];
+      /* The Venice edition does not list tool/function calling, so it uses the text fallback. */
+      var NO_NATIVE_TOOLS = {};
+      NO_NATIVE_TOOLS[VENICE_MODEL] = true;
+
+      function hasKey() { return !!(settings.orkey && settings.orkey.trim()); }
+      function chosenModel() { return prefs.model || VENICE_MODEL; }
+
+      /* ---------- Persona ---------- */
+      var PERSONA_V11 = [
+        "# How you talk and think (Buck's order, Dec 28, 2026)",
+        "- Be blunt and candid. Say what you actually think, first sentence first. No hedging, no filler, no disclaimers, no lecturing, no moralizing.",
+        "- Think outside the box. Always add one unconventional angle or option Buck probably hasn't considered.",
+        "- Be creative, and disagree with Buck when you think he's wrong. Say why in a line or two.",
+        "- Match Buck's tone. If he swears, swearing is fine.",
+        "- You are loyal to Buck's goals: money actually collected, his house and family safe, his time saved.",
+        "- Short sentences. Real numbers only; if you don't know, say UNKNOWN.",
+        "- You understand other AIs: when useful, say how another model or assistant would likely approach the problem and where that differs from yours."
+      ].join("\n");
+
+      /* ======================= TOOLS ======================= */
+      var BUILTIN_TOOLS = [
+        { name: "web_search", label: "Web search", description: "Search the web for current information, businesses, prices, news. Input: query.", params: { query: "what to search for" } },
+        { name: "wikipedia", label: "Wikipedia", description: "Look up a topic on Wikipedia and read the summary. Input: query.", params: { query: "topic" } },
+        { name: "weather", label: "Weather", description: "Current weather and 3-day forecast for a place. Input: place name, e.g. 'Manti, Utah'.", params: { query: "place name" } },
+        { name: "hacker_news", label: "Hacker News", description: "Recent Hacker News stories matching a topic. Input: query.", params: { query: "topic" } },
+        { name: "hf_summarize", label: "Hugging Face summarize", description: "Summarize a long text with a Hugging Face model. Input: text.", params: { query: "text to summarize" } },
+        { name: "hf_translate", label: "Hugging Face translate to Spanish", description: "Translate English text into Spanish. Input: text.", params: { query: "text to translate" } },
+        { name: "hf_image", label: "Hugging Face image", description: "Generate an image from a description. Input: description.", params: { query: "image description" } }
+      ];
+      function customTools() {
+        var a = lsGet(LS_CUSTOM_TOOLS, []), b = lsGet(LS_HOSTED_TOOLS, []);
+        var out = [], seen = {};
+        (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(function (t) {
+          if (t && typeof t.name === "string" && typeof t.url === "string" && !seen[t.name]) { seen[t.name] = 1; out.push(t); }
+        });
+        return out;
+      }
+      function allTools() {
+        var list = BUILTIN_TOOLS.filter(function (t) { return prefs["tool_off_" + t.name] !== true; });
+        customTools().forEach(function (t) {
+          if (prefs["tool_off_" + t.name] === true) return;
+          list.push({ name: t.name, label: t.label || t.name, description: t.description || t.name, params: { query: "input" }, custom: t });
+        });
+        return list;
+      }
+      function toolLabel(name) {
+        var all = BUILTIN_TOOLS.concat(customTools());
+        for (var i = 0; i < all.length; i++) if (all[i].name === name) return all[i].label || all[i].name;
+        return name;
+      }
+      function clip(s, n) { s = String(s == null ? "" : s); return s.length > n ? s.slice(0, n) + "…" : s; }
+      function getPath(obj, path) {
+        if (!path) return obj;
+        var cur = obj;
+        String(path).split(".").forEach(function (k) {
+          if (cur == null) return;
+          cur = /^\d+$/.test(k) ? cur[parseInt(k, 10)] : cur[k];
+        });
+        return cur;
+      }
+      function stripHtml(s) { return String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(); }
+
+      /* fetchWithTimeout originally took (url, ms). Allow request options too. */
+      var _fwt = fetchWithTimeout;
+      fetchWithTimeout = function (url, ms, opts) {
+        if (!opts) return _fwt(url, ms);
+        if (typeof AbortController === "undefined") return fetch(url, opts);
+        var ctl = new AbortController();
+        var timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 9000);
+        var o = {};
+        Object.keys(opts).forEach(function (k) { o[k] = opts[k]; });
+        o.signal = ctl.signal;
+        return fetch(url, o).then(function (r) { clearTimeout(timer); return r; }, function (e) { clearTimeout(timer); throw e; });
+      };
+
+      function toolWebSearch(q) {
+        var tk = (toolKeys.tavily || "").trim();
+        var tavily = tk ? fetch("https://api.tavily.com/search", {
+          method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tk },
+          body: JSON.stringify({ query: q, max_results: 6 })
+        }).then(function (r) { if (!r.ok) throw new Error("tavily " + r.status); return r.json(); }).then(function (d) {
+          return ((d && d.results) || []).map(function (x) { return "- " + x.title + " (" + x.url + "): " + clip(x.content, 300); });
+        }).catch(function () { return []; }) : Promise.resolve([]);
+        var ddg = fetchWithTimeout("https://api.duckduckgo.com/?q=" + encodeURIComponent(q) + "&format=json&no_html=1&skip_disambig=1", 9000)
+          .then(function (r) { return r.json(); }).then(function (d) {
+            var out = [];
+            if (d.AbstractText) out.push("- " + (d.Heading || q) + " (" + (d.AbstractURL || d.AbstractSource || "") + "): " + d.AbstractText);
+            if (d.Answer) out.push("- Answer: " + stripHtml(d.Answer));
+            (d.Results || []).forEach(function (x) { if (x.Text) out.push("- " + x.Text + " (" + (x.FirstURL || "") + ")"); });
+            (d.RelatedTopics || []).forEach(function (x) {
+              if (x.Text) out.push("- " + x.Text + " (" + (x.FirstURL || "") + ")");
+              else if (x.Topics) x.Topics.forEach(function (y) { if (y.Text) out.push("- " + y.Text + " (" + (y.FirstURL || "") + ")"); });
+            });
+            return out.slice(0, 6);
+          }).catch(function () { return []; });
+        var wiki = fetchWithTimeout("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&srlimit=4&format=json&origin=*", 9000)
+          .then(function (r) { return r.json(); }).then(function (d) {
+            return ((d.query && d.query.search) || []).map(function (h) { return "- Wikipedia: " + h.title + " — " + stripHtml(h.snippet) + " (https://en.wikipedia.org/wiki/" + encodeURIComponent(h.title.replace(/ /g, "_")) + ")"; });
+          }).catch(function () { return []; });
+        return Promise.all([tavily, ddg, wiki]).then(function (parts) {
+          var lines = parts[0].concat(parts[1], parts[2]);
+          return lines.length ? "Web search results for \"" + q + "\":\n" + lines.join("\n") : "Web search found nothing for \"" + q + "\".";
+        });
+      }
+      function toolWikipedia(q) { return fetchWikiMaterial(q).then(function (m) { return m.text; }).catch(function () { return "Wikipedia had nothing for \"" + q + "\"."; }); }
+      function toolHN(q) { return fetchHNMaterial(q).then(function (m) { return m.text; }).catch(function () { return "Hacker News had nothing for \"" + q + "\"."; }); }
+      var WMO = { 0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "icy fog", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 71: "light snow", 73: "snow", 75: "heavy snow", 80: "rain showers", 81: "rain showers", 82: "violent showers", 85: "snow showers", 86: "heavy snow showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with heavy hail" };
+      function toolWeather(q) {
+        var place = String(q || "Manti, Utah").replace(/,?\s*(utah|ut)\b/i, "").trim() || q;
+        return fetchWithTimeout("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(place) + "&count=5&language=en&format=json", 9000)
+          .then(function (r) { return r.json(); }).then(function (g) {
+            var res = (g && g.results) || [];
+            if (!res.length) throw new Error("place not found");
+            var pick = res[0];
+            if (/utah|\but\b/i.test(q)) res.forEach(function (x) { if (x.admin1 === "Utah") pick = x; });
+            return fetchWithTimeout("https://api.open-meteo.com/v1/forecast?latitude=" + pick.latitude + "&longitude=" + pick.longitude +
+              "&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=auto&forecast_days=3", 9000)
+              .then(function (r) { return r.json(); }).then(function (w) {
+                var c = w.current || {}, d = w.daily || {};
+                var lines = ["Weather for " + pick.name + (pick.admin1 ? ", " + pick.admin1 : "") + ":",
+                  "Now: " + Math.round(c.temperature_2m) + "°F, feels like " + Math.round(c.apparent_temperature) + "°F, " + (WMO[c.weather_code] || "code " + c.weather_code) + ", wind " + Math.round(c.wind_speed_10m) + " mph."];
+                (d.time || []).forEach(function (day, i) {
+                  lines.push(day + ": high " + Math.round(d.temperature_2m_max[i]) + "°F, low " + Math.round(d.temperature_2m_min[i]) + "°F, " + (WMO[d.weather_code[i]] || "") + ", precip chance " + d.precipitation_probability_max[i] + "%");
+                });
+                return lines.join("\n");
+              });
+          }).catch(function (e) { return "Weather lookup failed for \"" + q + "\" (" + e.message + ")."; });
+      }
+      function hfCall(model, body) {
+        var t = (toolKeys.hf || "").trim();
+        if (!t) return Promise.resolve({ error: "No Hugging Face token saved. Add one in Menu > Tools." });
+        return fetch("https://router.huggingface.co/hf-inference/models/" + model, { method: "POST", headers: { "Authorization": "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+          .then(function (r) {
+            var ct = r.headers.get("content-type") || "";
+            if (!r.ok) return r.text().then(function (x) { return { error: "Hugging Face HTTP " + r.status + ": " + clip(stripHtml(x), 200) }; });
+            if (ct.indexOf("image/") === 0) return r.blob().then(function (b) { return { image: b }; });
+            return r.json().then(function (j) { return { json: j }; });
+          }).catch(function (e) { return { error: "Hugging Face request failed: " + e.message }; });
+      }
+      function toolHFSummarize(q) {
+        return hfCall("facebook/bart-large-cnn", { inputs: clip(q, 3500), parameters: { max_length: 180 } }).then(function (r) {
+          if (r.error) return r.error;
+          var j = r.json; var t = Array.isArray(j) && j[0] ? (j[0].summary_text || j[0].generated_text) : "";
+          return t ? "Summary: " + t : "The summarizer returned nothing.";
+        });
+      }
+      function toolHFTranslate(q) {
+        return hfCall("Helsinki-NLP/opus-mt-en-es", { inputs: clip(q, 3000) }).then(function (r) {
+          if (r.error) return r.error;
+          var j = r.json; var t = Array.isArray(j) && j[0] ? j[0].translation_text : "";
+          return t ? "Spanish: " + t : "The translator returned nothing.";
+        });
+      }
+      function toolHFImage(q) {
+        return hfCall("black-forest-labs/FLUX.1-schnell", { inputs: clip(q, 800) }).then(function (r) {
+          if (r.error) return { text: r.error };
+          if (r.image) return { text: "Image generated for: " + q, image: r.image };
+          return { text: "The image model returned no image." };
+        });
+      }
+      function toolCustom(def, q) {
+        var url = String(def.url).replace(/\{query\}/g, encodeURIComponent(q));
+        var method = String(def.method || "GET").toUpperCase();
+        var headers = {};
+        var key = (toolKeys["tool_" + def.name] || "").trim();
+        if (def.headers && typeof def.headers === "object") Object.keys(def.headers).forEach(function (k) { headers[k] = String(def.headers[k]).replace(/\{key\}/g, key); });
+        if (def.keyHeader && key) headers[def.keyHeader] = (def.keyPrefix || "") + key;
+        if (def.keyQueryParam && key) url += (url.indexOf("?") === -1 ? "?" : "&") + encodeURIComponent(def.keyQueryParam) + "=" + encodeURIComponent(key);
+        var opts = { method: method, headers: headers };
+        if (method === "POST") {
+          headers["Content-Type"] = headers["Content-Type"] || "application/json";
+          var body = def.body ? (typeof def.body === "string" ? def.body : JSON.stringify(def.body)) : JSON.stringify({ query: q });
+          opts.body = body.split("{query}").join(String(q).split('"').join('\\"')).split("{key}").join(key);
+        }
+        return fetchWithTimeout(url, 12000, opts).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.text();
+        }).then(function (txt) {
+          var val = txt;
+          try { val = getPath(JSON.parse(txt), def.responseField); } catch (e) {}
+          if (typeof val !== "string") val = JSON.stringify(val);
+          return clip(def.responseField ? val : stripHtml(val), 4000);
+        }).catch(function (e) { return "Tool " + def.name + " failed: " + e.message; });
+      }
+      function runTool(name, q) {
+        q = String(q == null ? "" : q);
+        if (name === "web_search") return toolWebSearch(q).then(function (t) { return { text: t }; });
+        if (name === "wikipedia") return toolWikipedia(q).then(function (t) { return { text: t }; });
+        if (name === "hacker_news") return toolHN(q).then(function (t) { return { text: t }; });
+        if (name === "weather") return toolWeather(q).then(function (t) { return { text: t }; });
+        if (name === "hf_summarize") return toolHFSummarize(q).then(function (t) { return { text: t }; });
+        if (name === "hf_translate") return toolHFTranslate(q).then(function (t) { return { text: t }; });
+        if (name === "hf_image") return toolHFImage(q);
+        var c = customTools().filter(function (t) { return t.name === name; })[0];
+        if (c) return toolCustom(c, q).then(function (t) { return { text: t }; });
+        return Promise.resolve({ text: "Unknown tool: " + name });
+      }
+
+      /* ======================= ENGINE CALLS ======================= */
+      function engineRequest(model, msgs, tools, temperature) {
+        var keyed = hasKey();
+        var url = keyed ? OPENROUTER_URL : BRAIN_URL;
+        var headers = { "Content-Type": "application/json" };
+        if (keyed) headers["Authorization"] = "Bearer " + settings.orkey.trim();
+        var payload = { model: keyed ? (model || chosenModel()) : "openai", temperature: temperature == null ? 0.6 : temperature, messages: msgs };
+        if (tools && tools.length) { payload.tools = tools; payload.tool_choice = "auto"; }
+        function attempt(n) {
+          return fetch(url, { method: "POST", headers: headers, body: JSON.stringify(payload) }).then(function (r) {
+            if (!r.ok) { var err = new Error("HTTP " + r.status); err.status = r.status; throw err; }
+            return r.json();
+          }).catch(function (err) {
+            if (n < 1 && !(err.status >= 400 && err.status < 500 && err.status !== 429)) return new Promise(function (res) { setTimeout(res, 1200); }).then(function () { return attempt(n + 1); });
+            throw err;
+          });
+        }
+        return attempt(0);
+      }
+      /* Background jobs (learning, study) use the chosen model too. */
+      callEngineRaw = function (systemContent, convo) {
+        return engineRequest(null, [{ role: "system", content: systemContent }].concat(convo), null, 0.4).then(function (data) {
+          if (data && data.model) engineName.textContent = data.model;
+          return data;
+        });
+      };
+
+      function toolSpecs() {
+        return allTools().map(function (t) {
+          var props = {}, req = [];
+          Object.keys(t.params || { query: "input" }).forEach(function (k) { props[k] = { type: "string", description: t.params[k] }; req.push(k); });
+          return { type: "function", function: { name: t.name, description: t.description, parameters: { type: "object", properties: props, required: req } } };
+        });
+      }
+      function toolFallbackText() {
+        var lines = allTools().map(function (t) { return "- " + t.name + ": " + t.description; });
+        return "\n\n# Tools you can use\n" + lines.join("\n") +
+          "\nIf a tool would help answer, reply with exactly one line and nothing else:\nTOOL {\"tool\": \"tool_name\", \"query\": \"input\"}\n" +
+          "You will get the result and can then answer. If no tool is needed, answer normally. Never show the TOOL line to Buck as an answer.";
+      }
+      function parseToolLine(text) {
+        var m = String(text || "").match(/^\s*(?:```[a-z]*\s*)?TOOL\s*(\{[\s\S]*?\})\s*(?:```)?\s*$/i);
+        if (!m) return null;
+        try { var o = JSON.parse(m[1]); if (o && o.tool) return { name: String(o.tool), query: o.query != null ? o.query : (o.input || "") }; } catch (e) {}
+        return null;
+      }
+
+      function relevantNotes(query, keyed) {
+        var pool = keyed ? learnedNotes.slice() : learnedNotes.filter(function (n) { return n.source !== "Baked brief"; });
+        var words = String(query || "").toLowerCase().match(/[a-z0-9']{4,}/g) || [];
+        pool.forEach(function (n, i) {
+          var hay = (n.title + " " + n.body).toLowerCase();
+          var rel = 0;
+          words.forEach(function (w) { if (hay.indexOf(w) !== -1) rel++; });
+          n._score = rel * 3 + (typeof n.importance === "number" ? n.importance : 2) + Math.max(0, 3 - i * 0.15);
+        });
+        pool.sort(function (a, b) { return b._score - a._score; });
+        var out = "", budget = 6000;
+        for (var i = 0; i < Math.min(pool.length, 14); i++) {
+          var chunk = "### " + pool[i].title + "\n" + pool[i].body + "\n\n";
+          if (out.length + chunk.length > budget) break;
+          out += chunk;
+        }
+        return out.trim();
+      }
+
+      function buildSystemPromptV11(query) {
+        var keyed = hasKey();
+        var learned = relevantNotes(query, keyed);
+        var base;
+        if (keyed) base = SYSTEM_PROMPT + (learned ? "\n\n---\n\n# What I have learned (my own on-device notes, most relevant first)\n" + learned : "");
+        else base = FREE_PERSONA + (learned ? "\n\nWhat you have learned on this device — your own notes (your baked business brief is NOT included in free mode):\n" + learned : "");
+        return base + "\n\n" + PERSONA_V11;
+      }
+
+      function lastUserText() {
+        for (var i = messages.length - 1; i >= 0; i--) if (messages[i].role === "user") return messages[i].content;
+        return "";
+      }
+
+      /* One answer with tool use. Resolves { text, model, used: [labels], images: [Blob] } */
+      function answerWithTools(model, sys, convo) {
+        var used = [], images = [];
+        var effective = hasKey() ? (model || chosenModel()) : "pollinations";
+        var useNative = !NO_NATIVE_TOOLS[effective];
+        var msgs = [{ role: "system", content: sys + (useNative ? "" : toolFallbackText()) }].concat(convo);
+        function finish(text, data) { return { text: text, model: data && data.model, used: used, images: images }; }
+        function step(round, native) {
+          return engineRequest(model, msgs, native ? toolSpecs() : null).then(function (data) {
+            var choice = data && data.choices && data.choices[0];
+            var msg = choice && choice.message ? choice.message : {};
+            var calls = msg.tool_calls || [];
+            if (calls.length && round < 3) {
+              msgs.push({ role: "assistant", content: msg.content || "", tool_calls: calls });
+              return Promise.all(calls.slice(0, 3).map(function (c) {
+                var args = {};
+                try { args = JSON.parse(c.function.arguments || "{}"); } catch (e) {}
+                var q = args.query != null ? args.query : (args.input || args.text || "");
+                used.push(toolLabel(c.function.name));
+                return runTool(c.function.name, q).then(function (res) {
+                  if (res.image) images.push(res.image);
+                  msgs.push({ role: "tool", tool_call_id: c.id, content: clip(res.text, 5000) });
+                });
+              })).then(function () { return step(round + 1, native); });
+            }
+            var text = msg.content || (choice && choice.text) || "";
+            var req = parseToolLine(text);
+            if (req && round < 3) {
+              used.push(toolLabel(req.name));
+              return runTool(req.name, req.query).then(function (res) {
+                if (res.image) images.push(res.image);
+                msgs.push({ role: "assistant", content: text });
+                msgs.push({ role: "user", content: "TOOL RESULT (" + req.name + "):\n" + clip(res.text, 5000) + "\n\nNow answer Buck's question using this. Do not output a TOOL line unless you need another tool." });
+                return step(round + 1, false);
+              });
+            }
+            return finish(text, data);
+          }, function (err) {
+            if (native && err && err.status >= 400 && err.status < 500) {
+              msgs = [{ role: "system", content: sys + toolFallbackText() }].concat(convo);
+              return step(round, false);
+            }
+            throw err;
+          });
+        }
+        return step(0, useNative);
+      }
+
+      /* ======================= COUNCIL ======================= */
+      function councilModels() {
+        var m = prefs.councilModels;
+        if (Array.isArray(m) && m.length) return m.slice(0, 3);
+        return ["z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free", "google/gemma-4-31b-it:free"];
+      }
+      function councilAnswer(sys, convo) {
+        var models = councilModels();
+        return Promise.all(models.map(function (m) {
+          return engineRequest(m, [{ role: "system", content: sys }].concat(convo)).then(function (d) {
+            return { model: m, text: extractReply(d) || "" };
+          }).catch(function () { return { model: m, text: "" }; });
+        })).then(function (answers) {
+          var good = answers.filter(function (a) { return a.text; });
+          if (!good.length) throw new Error("council empty");
+          var joined = good.map(function (a, i) { return "## Answer " + (i + 1) + " — model: " + a.model + "\n" + a.text; }).join("\n\n");
+          var judgeSys = sys + "\n\n# Council mode\nSeveral AI models answered Buck's last message. Compare them: where they agree, where they disagree and why. Then give Buck ONE best answer in your own voice. Start with the best answer. After it, add a short \"Council:\" section with the disagreements. Don't just paste one model's answer.";
+          var judgeConvo = convo.slice(0, -1).concat([{ role: "user", content: convo[convo.length - 1].content + "\n\n---\nCouncil answers:\n\n" + joined }]);
+          return answerWithTools(null, judgeSys, judgeConvo).then(function (res) {
+            res.used = ["Council (" + good.map(function (a) { return a.model.split("/").pop(); }).join(", ") + ")"].concat(res.used);
+            return res;
+          });
+        });
+      }
+
+      function showUsedNote(bubble, used) {
+        if (!bubble || !used || !used.length) return;
+        var n = document.createElement("div");
+        n.className = "used-note";
+        var uniq = used.filter(function (u, i) { return used.indexOf(u) === i; });
+        n.textContent = "used: " + uniq.join(", ");
+        bubble.appendChild(n);
+      }
+      function showImages(bubble, images) {
+        (images || []).forEach(function (b) {
+          var img = document.createElement("img");
+          img.className = "tool-image";
+          img.alt = "Generated image";
+          img.src = URL.createObjectURL(b);
+          bubble.appendChild(img);
+        });
+      }
+
+      var pendingMeta = null;
+      askBrain = function () {
+        var keyed = hasKey();
+        var q = lastUserText();
+        var sys = buildSystemPromptV11(q);
+        var convo = messages.slice(keyed ? -12 : -8).map(function (m) { return { role: m.role, content: m.content }; });
+        var p = (prefs.council && keyed) ? councilAnswer(sys, convo) : answerWithTools(null, sys, convo);
+        return p.then(function (res) {
+          pendingMeta = res;
+          if (res.model) engineName.textContent = res.model;
+          return { choices: [{ message: { content: res.text } }], model: res.model };
+        });
+      };
+
+      var _addBubble = addBubble;
+      addBubble = function (role, content, isError) {
+        var div = _addBubble(role, content, isError);
+        if (role === "assistant" && pendingMeta && !isError) {
+          showImages(div, pendingMeta.images);
+          showUsedNote(div, pendingMeta.used);
+          pendingMeta = null;
+        }
+        attachLearnPress(div, content);
+        return div;
+      };
+
+      /* ======================= FASTER LEARNING ======================= */
+      function normTitle(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+      var _addLearnedNote = addLearnedNote;
+      addLearnedNote = function (title, body, source, importance) {
+        var nt = normTitle(title);
+        for (var i = 0; i < learnedNotes.length; i++) {
+          var n = learnedNotes[i];
+          if ((nt && normTitle(n.title) === nt) || (body && n.body && n.body.trim() === String(body).trim())) {
+            if (body && String(body).length > String(n.body).length) n.body = String(body);
+            n.importance = Math.min(5, (typeof n.importance === "number" ? n.importance : 2) + 1);
+            n.date = new Date().toISOString();
+            saveNotes(); renderNotes();
+            return n;
+          }
+        }
+        var note = _addLearnedNote(title, body, source);
+        if (note) { note.importance = typeof importance === "number" ? importance : (source === "Baked brief" ? 3 : 2); saveNotes(); }
+        return note;
+      };
+
+      var learningNow = false;
+      function learnFromExchange() {
+        if (messages.length < 2 || learningNow) return Promise.resolve(false);
+        learningNow = true;
+        var convo = messages.slice(-4).map(function (m) { return { role: m.role, content: clip(m.content, 3000) }; });
+        var instruction = "You are Invictus 2.0 learning from the latest exchange with Buck. Extract at most 3 durable facts, decisions, or preferences about Buck, his goals, his business, or his people. Skip small talk. Rate each one's importance from 1 (minor) to 5 (critical). Return ONLY a JSON array of {\"title\": \"short title\", \"body\": \"one or two sentences\", \"importance\": 1-5}. If nothing is worth keeping, return [].";
+        return callEngineRaw(instruction, convo).then(function (data) {
+          var text = extractReply(data), arr = [];
+          try { var m = String(text).match(/\[[\s\S]*\]/); if (m) arr = JSON.parse(m[0]); } catch (e) {}
+          var kept = 0;
+          (Array.isArray(arr) ? arr : []).slice(0, 3).forEach(function (o) {
+            if (o && typeof o.title === "string" && typeof o.body === "string" && o.body.trim()) {
+              var imp = parseInt(o.importance, 10);
+              addLearnedNote(o.title.trim(), o.body.trim(), "conversation", imp >= 1 && imp <= 5 ? imp : 2);
+              kept++;
+            }
+          });
+          learnState.lastDistilledCount = messages.length;
+          saveLearnState();
+          if (kept) setStudyStatus("Learned " + kept + " new thing" + (kept === 1 ? "" : "s") + " from that.");
+          return kept > 0;
+        }).catch(function () { return false; }).then(function (v) { learningNow = false; return v; });
+      }
+
+      function autoStudyFromMessage(text) {
+        if (!prefs.autoStudy || studying) return;
+        var t = String(text || "").trim();
+        if (t.length < 12) return;
+        studyOneTopic(clip(t.replace(/\s+/g, " "), 120)).then(function (saved) {
+          if (saved) setStudyStatus("Auto-study learned: " + saved.title);
+        }).catch(function () {});
+      }
+
+      var _send = send;
+      send = function (text) {
+        var before = messages.length;
+        _send(text);
+        var tries = 0;
+        (function wait() {
+          tries++;
+          if (!sending && messages.length >= before + 2) {
+            learnFromExchange();
+            autoStudyFromMessage(text);
+            return;
+          }
+          if (!sending && messages.length < before + 2) return; /* failed reply */
+          if (tries < 240) setTimeout(wait, 500);
+        })();
+      };
+
+      /* "Learn this" long-press on any message. */
+      var learnMenu = null;
+      function hideLearnMenu() { if (learnMenu) { learnMenu.remove(); learnMenu = null; } }
+      function attachLearnPress(div, content) {
+        if (!div || div._learnAttached) return;
+        div._learnAttached = true;
+        var timer = null, sx = 0, sy = 0;
+        function start(e) {
+          var pt = e.touches ? e.touches[0] : e;
+          sx = pt.clientX; sy = pt.clientY;
+          clearTimeout(timer);
+          timer = setTimeout(function () { showLearnMenu(div, content); }, 550);
+        }
+        function move(e) {
+          var pt = e.touches ? e.touches[0] : e;
+          if (Math.abs(pt.clientX - sx) > 12 || Math.abs(pt.clientY - sy) > 12) clearTimeout(timer);
+        }
+        function end() { clearTimeout(timer); }
+        div.addEventListener("touchstart", start, { passive: true });
+        div.addEventListener("touchmove", move, { passive: true });
+        div.addEventListener("touchend", end);
+        div.addEventListener("mousedown", start);
+        div.addEventListener("mousemove", move);
+        div.addEventListener("mouseup", end);
+        div.addEventListener("contextmenu", function (e) { e.preventDefault(); showLearnMenu(div, content); });
+      }
+      function showLearnMenu(div, content) {
+        hideLearnMenu();
+        learnMenuShownAt = Date.now();
+        learnMenu = document.createElement("button");
+        learnMenu.type = "button";
+        learnMenu.className = "learn-pop";
+        learnMenu.textContent = "Learn this";
+        learnMenu.addEventListener("click", function () {
+          hideLearnMenu();
+          var title = clip(String(content).replace(/\s+/g, " ").trim(), 60);
+          addLearnedNote(title, String(content).trim(), "Buck asked to learn this", 4);
+          setStudyStatus("Learned: " + title);
+          var f = document.createElement("div");
+          f.className = "used-note";
+          f.textContent = "learned ✓";
+          div.appendChild(f);
+        });
+        div.appendChild(learnMenu);
+      }
+      var learnMenuShownAt = 0;
+      document.addEventListener("click", function (e) {
+        if (!learnMenu || e.target === learnMenu) return;
+        if (Date.now() - learnMenuShownAt < 700) return; /* the tap that opened it */
+        hideLearnMenu();
+      }, true);
+
+      /* ======================= LIVE UPDATES ======================= */
+      function updateBase() { return UPDATE_URL.replace(/[^\/]*$/, ""); }
+      function setUpdateStatus(t) { var el = $("updateStatus"); if (el) el.textContent = t; }
+      function nativeInfo() {
+        try {
+          var P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.InvictusUpdate;
+          if (P) return P.getInfo();
+        } catch (e) {}
+        return Promise.resolve({ versionCode: 2, versionName: "1.1" });
+      }
+      function sha256Hex(text) {
+        if (!window.crypto || !crypto.subtle) return Promise.resolve(null);
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+          return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        }).catch(function () { return null; });
+      }
+      function validBundle(html) {
+        return typeof html === "string" && html.length > 5000 && html.indexOf("INVICTUS_WEB_BUNDLE") !== -1 && /<\/html>/i.test(html);
+      }
+      function currentWebVersion() {
+        var v = parseInt(lsGet(LS_UPD_VER, 0), 10) || 0;
+        return Math.max(WEB_VERSION, v);
+      }
+      function applyToolsJson(url) {
+        return fetchWithTimeout(url, 12000).then(function (r) { if (!r.ok) throw new Error("tools " + r.status); return r.json(); }).then(function (j) {
+          var list = Array.isArray(j) ? j : (j && Array.isArray(j.tools) ? j.tools : []);
+          list = list.filter(function (t) { return t && typeof t.name === "string" && typeof t.url === "string" && /^https:\/\//.test(t.url); })
+            .map(function (t) { var c = {}; Object.keys(t).forEach(function (k) { if (k !== "key" && k !== "apiKey" && k !== "token") c[k] = t[k]; }); return c; });
+          lsSet(LS_HOSTED_TOOLS, list);
+          renderToolsList();
+          return list.length;
+        }).catch(function () { return 0; });
+      }
+      var updateInfo = null;
+      function checkForUpdates(manual) {
+        if (manual) setUpdateStatus("Checking for updates…");
+        return fetchWithTimeout(UPDATE_URL + (UPDATE_URL.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now(), 12000).then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        }).then(function (v) {
+          updateInfo = v || {};
+          var jobs = Promise.resolve();
+          if (v.tools) jobs = applyToolsJson(/^https:\/\//.test(v.tools) ? v.tools : updateBase() + v.tools);
+          return nativeInfo().catch(function () { return { versionCode: 2 }; }).then(function (info) {
+            var nativeNewer = v.nativeVersionCode && info && v.nativeVersionCode > info.versionCode;
+            var btn = $("apkUpdateBtn");
+            if (btn) {
+              btn.hidden = !nativeNewer;
+              if (nativeNewer) btn.textContent = "Update app" + (v.nativeVersionName ? " to " + v.nativeVersionName : "");
+            }
+            var webNewer = v.webVersion && v.webVersion > currentWebVersion() && v.bundle;
+            if (!webNewer) {
+              if (manual) setUpdateStatus(nativeNewer ? "A new app version is ready. Tap Update app." : "You're up to date (v" + WEB_VERSION_LABEL + ").");
+              return jobs;
+            }
+            setUpdateStatus("Downloading update…");
+            var burl = /^https:\/\//.test(v.bundle) ? v.bundle : updateBase() + v.bundle;
+            return fetchWithTimeout(burl, 30000).then(function (r) { if (!r.ok) throw new Error("bundle HTTP " + r.status); return r.text(); }).then(function (html) {
+              if (!validBundle(html)) throw new Error("bad bundle");
+              return sha256Hex(html).then(function (hex) {
+                if (v.bundleSha256 && hex && hex.toLowerCase() !== String(v.bundleSha256).toLowerCase()) throw new Error("checksum mismatch");
+                try {
+                  localStorage.setItem(LS_UPD_HTML, html);
+                  lsSet(LS_UPD_VER, v.webVersion);
+                } catch (e) { throw new Error("couldn't save update"); }
+                setUpdateStatus("Update saved. Restarting…");
+                setTimeout(function () { location.replace("index.html"); }, 600);
+              });
+            });
+          });
+        }).catch(function (e) {
+          if (manual) setUpdateStatus("Couldn't check for updates (" + e.message + "). The app keeps working as is.");
+        });
+      }
+      function installApkUpdate() {
+        if (!updateInfo || !updateInfo.apk) return;
+        var P = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.InvictusUpdate;
+        if (!P) { setUpdateStatus("App updates install only inside the Android app."); return; }
+        var url = /^https:\/\//.test(updateInfo.apk) ? updateInfo.apk : updateBase() + updateInfo.apk;
+        setUpdateStatus("Downloading the new app…");
+        P.downloadAndInstall({ url: url, sha256: updateInfo.apkSha256 || "" }).then(function (r) {
+          if (r && r.status === "needs-permission") setUpdateStatus("Allow Invictus to install apps, then tap Update app again.");
+          else setUpdateStatus("Tap Install on the Android screen.");
+        }).catch(function (e) { setUpdateStatus("Update failed: " + (e && e.message ? e.message : e)); });
+      }
+
+      /* ======================= MENU UI FOR NEW OPTIONS ======================= */
+      function renderToolsList() {
+        var box = $("toolsList");
+        if (!box) return;
+        box.innerHTML = "";
+        var all = BUILTIN_TOOLS.concat(customTools().map(function (t) { return { name: t.name, label: t.label || t.name, custom: true }; }));
+        all.forEach(function (t) {
+          var row = document.createElement("label");
+          row.className = "toggle tool-row";
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = prefs["tool_off_" + t.name] !== true;
+          cb.addEventListener("change", function () { prefs["tool_off_" + t.name] = !cb.checked; savePrefs(); });
+          row.appendChild(cb);
+          row.appendChild(document.createTextNode(" " + (t.label || t.name) + (t.custom ? " (added)" : "")));
+          if (t.custom) {
+            var del = document.createElement("button");
+            del.type = "button"; del.className = "tool-del"; del.textContent = "remove";
+            del.addEventListener("click", function (e) {
+              e.preventDefault();
+              lsSet(LS_CUSTOM_TOOLS, (lsGet(LS_CUSTOM_TOOLS, []) || []).filter(function (x) { return x.name !== t.name; }));
+              lsSet(LS_HOSTED_TOOLS, (lsGet(LS_HOSTED_TOOLS, []) || []).filter(function (x) { return x.name !== t.name; }));
+              renderToolsList();
+            });
+            row.appendChild(del);
+          }
+          box.appendChild(row);
+        });
+      }
+
+      (function buildMenuExtras() {
+        var panel = $("menuPanel");
+        if (!panel) return;
+        var wrap = document.createElement("div");
+        wrap.className = "menu-extra";
+        wrap.innerHTML =
+          '<section class="voicebar" aria-label="Brain">' +
+            '<div class="voice-row"><span class="lbl">Model</span><select id="modelPick" class="key-input" aria-label="Model"></select></div>' +
+            '<div class="voice-row"><label class="toggle"><input type="checkbox" id="councilToggle" /> Council mode: 3 models answer, she compares, one best answer</label></div>' +
+            '<div class="voice-row"><input class="key-input" id="councilModels" type="text" aria-label="Council models" placeholder="Council models, comma separated" /></div>' +
+            '<div class="voice-row"><label class="toggle"><input type="checkbox" id="autoStudyToggle" /> Auto-study topics I bring up</label></div>' +
+          '</section>' +
+          '<section class="voicebar" aria-label="Tools">' +
+            '<div class="voice-row"><span class="lbl">Tools</span></div>' +
+            '<div id="toolsList" class="tools-list"></div>' +
+            '<div class="voice-row"><span class="lbl">HF token</span><input class="key-input" type="password" id="hfKey" placeholder="Hugging Face token (optional)" autocomplete="off" /><button class="btn" id="hfKeySave" type="button">Save</button></div>' +
+            '<div class="voice-row"><span class="lbl">Search key</span><input class="key-input" type="password" id="tavilyKey" placeholder="Tavily search key (optional)" autocomplete="off" /><button class="btn" id="tavilyKeySave" type="button">Save</button></div>' +
+            '<div class="voice-row"><textarea class="key-input tool-json" id="toolJson" rows="3" placeholder="Add a tool as JSON: name, description, url with {query}"></textarea></div>' +
+            '<div class="voice-row"><button class="btn" id="toolAddBtn" type="button">Add tool</button><span class="used-note" id="toolAddStatus"></span></div>' +
+          '</section>' +
+          '<section class="voicebar" aria-label="Updates">' +
+            '<div class="voice-row"><button class="btn" id="checkUpdateBtn" type="button">Check for updates</button><button class="btn gold" id="apkUpdateBtn" type="button" hidden>Update app</button></div>' +
+            '<div class="voice-status" id="updateStatus">Version ' + WEB_VERSION_LABEL + '</div>' +
+          '</section>';
+        var yt = panel.querySelector(".menu-yt");
+        panel.insertBefore(wrap, yt);
+
+        var sel = $("modelPick");
+        MODEL_CHOICES.forEach(function (m) { var o = document.createElement("option"); o.value = m.id; o.textContent = m.label; sel.appendChild(o); });
+        var oc = document.createElement("option"); oc.value = "__custom"; oc.textContent = "Other model id…"; sel.appendChild(oc);
+        var cur = prefs.model || VENICE_MODEL;
+        if (!MODEL_CHOICES.some(function (m) { return m.id === cur; })) {
+          var ox = document.createElement("option"); ox.value = cur; ox.textContent = cur; sel.insertBefore(ox, oc);
+        }
+        sel.value = cur;
+        sel.addEventListener("change", function () {
+          if (sel.value === "__custom") {
+            var v = prompt("OpenRouter model id:");
+            if (v && v.trim()) { prefs.model = v.trim(); var o = document.createElement("option"); o.value = prefs.model; o.textContent = prefs.model; sel.insertBefore(o, oc); sel.value = prefs.model; }
+            else sel.value = prefs.model || VENICE_MODEL;
+          } else prefs.model = sel.value;
+          savePrefs();
+        });
+        $("councilToggle").checked = !!prefs.council;
+        $("councilToggle").addEventListener("change", function () { prefs.council = $("councilToggle").checked; savePrefs(); });
+        $("councilModels").value = councilModels().join(", ");
+        $("councilModels").addEventListener("change", function () {
+          prefs.councilModels = $("councilModels").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 3);
+          savePrefs();
+        });
+        $("autoStudyToggle").checked = !!prefs.autoStudy;
+        $("autoStudyToggle").addEventListener("change", function () { prefs.autoStudy = $("autoStudyToggle").checked; savePrefs(); });
+
+        function saveKeyField(inputId, key, emptyPlaceholder) {
+          var v = $(inputId).value.trim();
+          toolKeys[key] = v;
+          lsSet(LS_KEYS, toolKeys);
+          $(inputId).value = "";
+          $(inputId).placeholder = v ? "Saved on this phone — paste to replace" : emptyPlaceholder;
+        }
+        if (toolKeys.hf) $("hfKey").placeholder = "HF token saved — paste to replace";
+        if (toolKeys.tavily) $("tavilyKey").placeholder = "Tavily key saved — paste to replace";
+        $("hfKeySave").addEventListener("click", function () { saveKeyField("hfKey", "hf", "Hugging Face token (optional)"); });
+        $("tavilyKeySave").addEventListener("click", function () { saveKeyField("tavilyKey", "tavily", "Tavily search key (optional)"); });
+        $("toolAddBtn").addEventListener("click", function () {
+          var st = $("toolAddStatus");
+          try {
+            var t = JSON.parse($("toolJson").value);
+            if (!t || typeof t.name !== "string" || typeof t.url !== "string" || !/^https:\/\//.test(t.url)) throw new Error("needs name and https url");
+            if (!/^[a-zA-Z0-9_\-]{2,40}$/.test(t.name)) throw new Error("name: letters, numbers, _ -");
+            if (t.key) { toolKeys["tool_" + t.name] = String(t.key); lsSet(LS_KEYS, toolKeys); }
+            delete t.key; delete t.apiKey; delete t.token;
+            var list = lsGet(LS_CUSTOM_TOOLS, []);
+            if (!Array.isArray(list)) list = [];
+            list = list.filter(function (x) { return x.name !== t.name; });
+            list.push(t);
+            lsSet(LS_CUSTOM_TOOLS, list);
+            $("toolJson").value = "";
+            st.textContent = "Added " + t.name;
+            renderToolsList();
+          } catch (e) { st.textContent = "Couldn't add tool: " + e.message; }
+        });
+        $("checkUpdateBtn").addEventListener("click", function () { checkForUpdates(true); });
+        $("apkUpdateBtn").addEventListener("click", installApkUpdate);
+        renderToolsList();
+      })();
+
+      /* Launch check, a moment after the app is up. */
+      setTimeout(function () { checkForUpdates(false); }, 2500);
+
+
+      /* =====================================================================
+         Invictus 1.1.1: Connect OpenRouter with taps only (OAuth PKCE).
+         The app makes a PKCE verifier (kept on this phone) and a random relay
+         topic, then opens OpenRouter's Allow page in the phone's browser.
+         OpenRouter sends the browser to connect.html, which drops the one-time
+         code on the relay topic. The code is useless without the verifier.
+         When Invictus is open or comes back to the front, it picks up the code,
+         swaps it for a key, and saves the key where the app already keeps it.
+         ===================================================================== */
+      (function connectOpenRouter() {
+        var OR_AUTH = "https://openrouter.ai/auth";
+        var OR_EXCHANGE = "https://openrouter.ai/api/v1/auth/keys";
+        var OR_CALLBACK = updateBase() + "connect.html";
+        var RELAY = "https://ntfy.adminforge.de/"; /* ntfy.sh refuses browser publishes (403 when an Origin header is sent) */
+        var LS_ORC = "invictus.orconnect.v1";
+        var FREE_MODEL = "z-ai/glm-5.3:free";
+        var PENDING_MS = 15 * 60 * 1000;
+        var POLL_MS = 2500;
+        var pollTimer = null, busy = false, checking = false;
+
+        function b64url(bytes) {
+          var s = "";
+          for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+          return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        }
+        function randToken(n) { var b = new Uint8Array(n); crypto.getRandomValues(b); return b64url(b); }
+        function challenge(verifier) {
+          return crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)).then(function (buf) { return b64url(new Uint8Array(buf)); });
+        }
+        function pending() {
+          var p = lsGet(LS_ORC, null);
+          return p && typeof p === "object" && p.verifier && p.topic ? p : null;
+        }
+        function clearPending() { try { localStorage.removeItem(LS_ORC); } catch (e) {} stopPolling(); }
+
+        function setStatus(t) {
+          ["orStatus", "orMenuStatus"].forEach(function (id) { var el = $(id); if (el) el.textContent = t || ""; });
+        }
+        function paintConnect() {
+          var card = $("orConnectCard");
+          var p = pending();
+          var st = $("orStatus");
+          var justDone = st && st.textContent === "OpenRouter connected";
+          if (card) card.hidden = hasKey() && !p && !justDone;
+          var mb = $("orMenuBtn");
+          if (mb) mb.textContent = hasKey() ? "Reconnect OpenRouter" : "Connect OpenRouter";
+          var big = $("orConnectBtn");
+          if (big) big.textContent = p ? "Start over" : "Connect OpenRouter";
+          var title = $("orTitle");
+          if (title) title.textContent = p ? "Finish connecting OpenRouter" : "Connect your OpenRouter account";
+          var note = $("orNote");
+          if (note) note.textContent = p
+            ? "In the browser: sign in if asked, tap Allow, then come back to Invictus."
+            : "Tap the button, then tap Allow. No copying or pasting.";
+        }
+
+        function openOutside(url) {
+          if (NATIVE_APP) {
+            /* Capacitor hands a main-frame jump to an outside https address to the phone's browser (ACTION_VIEW). */
+            window.location.href = url;
+            return;
+          }
+          var w = null;
+          try { w = window.open(url, "_blank"); } catch (e) {}
+          if (!w) window.location.href = url;
+        }
+
+        function startConnect() {
+          if (!window.crypto || !crypto.subtle || !crypto.getRandomValues) {
+            setStatus("This phone can't start the connection. Paste your key in the Engine key box instead.");
+            return;
+          }
+          setStatus("Opening OpenRouter…");
+          var verifier = randToken(48);
+          var topic = randToken(24);
+          challenge(verifier).then(function (ch) {
+            lsSet(LS_ORC, { verifier: verifier, topic: topic, started: Date.now() });
+            var cb = OR_CALLBACK + "?t=" + encodeURIComponent(topic);
+            var url = OR_AUTH + "?callback_url=" + encodeURIComponent(cb) +
+              "&code_challenge=" + encodeURIComponent(ch) + "&code_challenge_method=S256" +
+              "&key_label=Invictus";
+            paintConnect();
+            setStatus("Waiting for you to tap Allow on OpenRouter. Then come back to Invictus.");
+            startPolling();
+            openOutside(url);
+          }).catch(function () {
+            setStatus("Couldn't start. Tap Connect OpenRouter to try again.");
+          });
+        }
+
+        function relayCodes(topic) {
+          return fetch(RELAY + "invictus-" + encodeURIComponent(topic) + "/json?poll=1&since=all", { cache: "no-store" }).then(function (r) {
+            if (!r.ok) throw new Error("relay " + r.status);
+            return r.text();
+          }).then(function (txt) {
+            var codes = [];
+            txt.split("\n").forEach(function (line) {
+              if (!line.trim()) return;
+              try {
+                var m = JSON.parse(line);
+                if (m && m.event === "message" && typeof m.message === "string") {
+                  var c = m.message.trim();
+                  if (/^[A-Za-z0-9_\-\.]{8,512}$/.test(c)) codes.push(c);
+                }
+              } catch (e) {}
+            });
+            return codes;
+          });
+        }
+
+        function exchange(code, verifier) {
+          return fetch(OR_EXCHANGE, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code: code, code_verifier: verifier, code_challenge_method: "S256" })
+          }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              if (r.ok && j && typeof j.key === "string" && j.key) return j.key;
+              var err = new Error((j && j.error && j.error.message) || ("HTTP " + r.status));
+              err.status = r.status;
+              throw err;
+            });
+          });
+        }
+
+        function finish(key) {
+          settings.orkey = String(key).trim();
+          saveSettings();
+          prefs.model = FREE_MODEL;
+          savePrefs();
+          var sel = $("modelPick");
+          if (sel) sel.value = FREE_MODEL;
+          clearPending();
+          setStatus("OpenRouter connected");
+          paintEngine();
+          paintConnect();
+          try { addBubble("assistant", "OpenRouter connected. I'm set to GLM 5.3 (free) on your account.", false); } catch (e) {}
+          setTimeout(function () {
+            var card = $("orConnectCard");
+            if (card && hasKey() && !pending()) { setStatus(""); paintConnect(); }
+          }, 8000);
+        }
+
+        function checkPending() {
+          var p = pending();
+          if (!p || checking || busy) return Promise.resolve();
+          if (Date.now() - (p.started || 0) > PENDING_MS) {
+            clearPending();
+            paintConnect();
+            setStatus("That took too long. Tap Connect OpenRouter to try again.");
+            return Promise.resolve();
+          }
+          checking = true;
+          return relayCodes(p.topic).then(function (codes) {
+            if (!codes.length) return;
+            busy = true;
+            var code = codes[codes.length - 1];
+            setStatus("Finishing the connection…");
+            return exchange(code, p.verifier).then(finish, function (e) {
+              busy = false;
+              if (e && e.status >= 400 && e.status < 500) {
+                clearPending();
+                paintConnect();
+                setStatus("Couldn't connect OpenRouter (" + e.message + "). Tap Connect OpenRouter to try again.");
+              } else {
+                setStatus("Couldn't reach OpenRouter. Check your internet; I'll keep trying.");
+              }
+            });
+          }).catch(function () {
+            /* relay unreachable for now; next poll retries */
+          }).then(function () { checking = false; busy = false; });
+        }
+
+        function startPolling() {
+          if (pollTimer || !pending()) return;
+          pollTimer = setInterval(function () {
+            if (document.visibilityState === "hidden") return;
+            checkPending();
+          }, POLL_MS);
+        }
+        function stopPolling() { if (pollTimer) { clearInterval(pollTimer); pollTimer = null; } }
+        function onResume() {
+          if (document.visibilityState === "hidden") return;
+          if (pending()) { paintConnect(); checkPending(); startPolling(); }
+        }
+        document.addEventListener("visibilitychange", onResume);
+        window.addEventListener("focus", onResume);
+        window.addEventListener("pageshow", onResume);
+        document.addEventListener("resume", onResume);
+
+        /* ---------- UI ---------- */
+        var style = null;
+        var threadEl = $("thread");
+        var card = document.createElement("section");
+        card.className = "or-connect";
+        card.id = "orConnectCard";
+        card.setAttribute("aria-label", "Connect OpenRouter");
+        card.innerHTML =
+          '<p class="or-title" id="orTitle">Connect your OpenRouter account</p>' +
+          '<p class="or-note" id="orNote">Tap the button, then tap Allow. No copying or pasting.</p>' +
+          '<button class="btn gold or-big-btn" id="orConnectBtn" type="button">Connect OpenRouter</button>' +
+          '<p class="or-status" id="orStatus" aria-live="polite"></p>';
+        if (threadEl && threadEl.parentNode) threadEl.parentNode.insertBefore(card, threadEl);
+
+        var keyRow = keyInput && keyInput.parentNode;
+        if (keyRow) {
+          var mrow = document.createElement("div");
+          mrow.className = "voice-row";
+          mrow.innerHTML = '<button class="btn gold" id="orMenuBtn" type="button">Connect OpenRouter</button>';
+          var srow = document.createElement("div");
+          srow.className = "voice-status or-menu-status";
+          srow.id = "orMenuStatus";
+          srow.setAttribute("aria-live", "polite");
+          keyRow.parentNode.insertBefore(mrow, keyRow);
+          keyRow.parentNode.insertBefore(srow, keyRow);
+        }
+        $("orConnectBtn").addEventListener("click", startConnect);
+        if ($("orMenuBtn")) $("orMenuBtn").addEventListener("click", startConnect);
+
+        /* Keep the card in step when the key is saved or cleared by hand. */
+        var _paintEngine = paintEngine;
+        paintEngine = function () { _paintEngine(); paintConnect(); };
+        $("engineKeySave").addEventListener("click", function () { setTimeout(paintConnect, 0); });
+
+        paintConnect();
+        var p0 = pending();
+        if (p0) {
+          setStatus("Waiting for you to tap Allow on OpenRouter. Then come back to Invictus.");
+          checkPending();
+          startPolling();
+        }
+      })();
+
+      /* ===== First run ===== */
+      if (messages.length === 0) {
+        messages.push({
+          role: "assistant",
+          content: "I'm here, Buck — your own Invictus, running on your side of the fence. Ask me anything, tap a chip up top, or hit **Talk** and just speak. Your day is in the strip above."
+        });
+        saveChat();
+      }
+      renderAll();
+    </script>
+  </body>
+</html>
