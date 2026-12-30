@@ -1,12 +1,12 @@
 {
-  "webVersion": 119,
-  "webVersionLabel": "1.1.9",
-  "bundle": "app-119.html",
-  "bundleSha256": "adfdc799393910f8e579c3deec386be6a3c472f4d0bb5238bd0e8dcfaef24bbd",
-  "nativeVersionCode": 2,
-  "nativeVersionName": "1.1",
-  "apk": "Invictus-1.1.apk",
-  "apkSha256": "eda1fc2970bf757ebe1617785cfdf322f3094b62bfdd8cf5c66ca57cccdf54be",
+  "webVersion": 120,
+  "webVersionLabel": "1.2.0",
+  "bundle": "app-120.html",
+  "bundleSha256": "6e8b300b9ba7c86b419840ee11bbff7f156322e7b15d495a993e024ecf427148",
+  "nativeVersionCode": 3,
+  "nativeVersionName": "1.2",
+  "apk": "Invictus-1.2.apk",
+  "apkSha256": "edf0d733d014b9d42db4add7850ffef5e5cfdc03cbdcbc09b913f8e4e4135721",
   "tools": "tools.json",
   "brain": "https://invictus-brain.barneyondemand.workers.dev"
 }
