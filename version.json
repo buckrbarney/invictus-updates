@@ -1,8 +1,8 @@
 {
-  "webVersion": 132,
-  "webVersionLabel": "1.3.2",
-  "bundle": "app-132.html",
-  "bundleSha256": "5885461c66fb3e1ee788051aba829c5f3eae3e2cbf629807a4e5128460e89230",
+  "webVersion": 133,
+  "webVersionLabel": "1.3.3",
+  "bundle": "app-133.html",
+  "bundleSha256": "fea2cb57234c1518fa4a39004c6ccb3b26c14df5dd13acc3442bbb5688620a44",
   "nativeVersionCode": 5,
   "nativeVersionName": "1.4",
   "apk": "Invictus-1.4.apk",
